@@ -208,8 +208,8 @@ func (c *current) attributes(attribute1, attributes1, comment1 interface{}) ([]a
 	var attributes []ast.Attribute
 
 	for _, attr := range iattributes {
-		if attr, ok := attr.(ast.Attribute); ok {
-			attributes = append(attributes, attr)
+		if attribute, ok := attr.(ast.Attribute); ok {
+			attributes = append(attributes, attribute)
 		} else {
 			return nil, fmt.Errorf("Argument is not an attribute: %#v", attr)
 		}
@@ -385,8 +385,8 @@ func (c *current) branch(ifBlock1, elseIfBlocks1, elseBlock1, ifComment interfac
 
 	var elseIfBlocks []ast.ElseIfBlock
 	for _, elseIfBlock := range ielseIfBlocks {
-		if elseIfBlock, ok := elseIfBlock.(ast.ElseIfBlock); ok {
-			elseIfBlocks = append(elseIfBlocks, elseIfBlock)
+		if block, ok := elseIfBlock.(ast.ElseIfBlock); ok {
+			elseIfBlocks = append(elseIfBlocks, block)
 		} else {
 			return ast.Branch{}, fmt.Errorf("Argument is not an elseIfBlock: %#v", elseIfBlock)
 		}
@@ -461,8 +461,8 @@ func (c *current) condition(expr, exprs interface{}) (ast.Condition, error) {
 
 	var expressions []ast.Expression
 	for _, ex := range iexprs {
-		if ex, ok := ex.(ast.Expression); ok {
-			expressions = append(expressions, ex)
+		if expression, ok := ex.(ast.Expression); ok {
+			expressions = append(expressions, expression)
 		} else {
 			return ast.Condition{}, fmt.Errorf("Argument is not an expression: %#v", ex)
 		}
