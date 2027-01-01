@@ -1,6 +1,7 @@
 package format
 
 import (
+	"bytes"
 	"fmt"
 	"io"
 	"os"
@@ -34,7 +35,12 @@ func (f Format) Run(args []string) error {
 			continue
 		}
 
-		c, err := config.ParseFile(filename)
+		input, err := os.ReadFile(filename)
+		if err != nil {
+			return errors.Errorf("%s: %v", filename, err)
+		}
+
+		c, err := config.Parse(filename, input)
 		if err != nil {
 			if errMsg, hasErr := config.GetFarthestFailure(); hasErr {
 				if !strings.Contains(err.Error(), errMsg) {
@@ -45,23 +51,12 @@ func (f Format) Run(args []string) error {
 		}
 
 		if f.writeToSource {
-			err := func() error {
-				f, err := os.Create(filename)
-				if err != nil {
-					return errors.Wrap(err, "failed to open file for writting with automatically fixed ID")
-				}
-				defer f.Close()
-
-				conf := c.(ast.Config)
-				_, err = f.WriteString(conf.String())
-				if err != nil {
-					return errors.Wrap(err, "failed to write file with automatically fixed ID")
-				}
-
-				return nil
-			}()
-			if err != nil {
-				return err
+			formatted := []byte(c.(ast.Config).String())
+			if bytes.Equal(input, formatted) {
+				continue
+			}
+			if err := os.WriteFile(filename, formatted, 0o666); err != nil {
+				return errors.Wrap(err, "failed to write formatted configuration")
 			}
 			continue
 		}
