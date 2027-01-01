@@ -22,6 +22,15 @@ Install the `mustache` command line tool:
 go install github.com/breml/logstash-config/cmd/mustache@latest
 ```
 
+Alternatively, build a Docker image, which contains the `mustache` command line tool, and run it:
+
+```bash
+docker build -t mustache https://github.com/breml/logstash-config.git
+docker run --rm -v "$PWD:/work" mustache check file.conf
+```
+
+On SELinux enabled hosts, add the `:z` suffix to the volume (`-v "$PWD:/work:z"`).
+
 Add the parser as a dependency to your Go module:
 
 ```bash
