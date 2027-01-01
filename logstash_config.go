@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"io/ioutil"
 	"math"
 	"os"
 	"sort"
@@ -30,7 +29,7 @@ var g = &grammar{
 				run: (*parser).calloninit1,
 				expr: &seqExpr{
 					pos: position{line: 8, col: 5, offset: 182},
-					exprs: []interface{}{
+					exprs: []any{
 						&stateCodeExpr{
 							pos: position{line: 8, col: 5, offset: 182},
 							run: (*parser).calloninit3,
@@ -44,13 +43,13 @@ var g = &grammar{
 							label: "conf",
 							expr: &choiceExpr{
 								pos: position{line: 14, col: 9, offset: 278},
-								alternatives: []interface{}{
+								alternatives: []any{
 									&actionExpr{
 										pos: position{line: 14, col: 9, offset: 278},
 										run: (*parser).calloninit7,
 										expr: &seqExpr{
 											pos: position{line: 14, col: 9, offset: 278},
-											exprs: []interface{}{
+											exprs: []any{
 												&labeledExpr{
 													pos:   position{line: 14, col: 9, offset: 278},
 													label: "conf",
@@ -73,12 +72,12 @@ var g = &grammar{
 										run: (*parser).calloninit13,
 										expr: &seqExpr{
 											pos: position{line: 16, col: 13, offset: 339},
-											exprs: []interface{}{
+											exprs: []any{
 												&zeroOrMoreExpr{
 													pos: position{line: 52, col: 5, offset: 1171},
 													expr: &choiceExpr{
 														pos: position{line: 52, col: 6, offset: 1172},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&actionExpr{
 																pos: position{line: 43, col: 5, offset: 996},
 																run: (*parser).calloninit17,
@@ -86,7 +85,7 @@ var g = &grammar{
 																	pos: position{line: 43, col: 5, offset: 996},
 																	expr: &seqExpr{
 																		pos: position{line: 43, col: 6, offset: 997},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&zeroOrOneExpr{
 																				pos: position{line: 43, col: 6, offset: 997},
 																				expr: &actionExpr{
@@ -131,7 +130,7 @@ var g = &grammar{
 																			},
 																			&choiceExpr{
 																				pos: position{line: 43, col: 38, offset: 1029},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 43, col: 38, offset: 1029},
 																						val:        "\n",
@@ -191,7 +190,7 @@ var g = &grammar{
 				run: (*parser).callonconfig1,
 				expr: &seqExpr{
 					pos: position{line: 30, col: 5, offset: 649},
-					exprs: []interface{}{
+					exprs: []any{
 						&labeledExpr{
 							pos:   position{line: 30, col: 5, offset: 649},
 							label: "psComment",
@@ -199,7 +198,7 @@ var g = &grammar{
 								pos: position{line: 52, col: 5, offset: 1171},
 								expr: &choiceExpr{
 									pos: position{line: 52, col: 6, offset: 1172},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonconfig6,
@@ -207,7 +206,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -252,7 +251,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -307,7 +306,7 @@ var g = &grammar{
 									run: (*parser).callonconfig29,
 									expr: &seqExpr{
 										pos: position{line: 31, col: 9, offset: 692},
-										exprs: []interface{}{
+										exprs: []any{
 											&labeledExpr{
 												pos:   position{line: 31, col: 9, offset: 692},
 												label: "psComment",
@@ -315,7 +314,7 @@ var g = &grammar{
 													pos: position{line: 52, col: 5, offset: 1171},
 													expr: &choiceExpr{
 														pos: position{line: 52, col: 6, offset: 1172},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&actionExpr{
 																pos: position{line: 43, col: 5, offset: 996},
 																run: (*parser).callonconfig34,
@@ -323,7 +322,7 @@ var g = &grammar{
 																	pos: position{line: 43, col: 5, offset: 996},
 																	expr: &seqExpr{
 																		pos: position{line: 43, col: 6, offset: 997},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&zeroOrOneExpr{
 																				pos: position{line: 43, col: 6, offset: 997},
 																				expr: &actionExpr{
@@ -368,7 +367,7 @@ var g = &grammar{
 																			},
 																			&choiceExpr{
 																				pos: position{line: 43, col: 38, offset: 1029},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 43, col: 38, offset: 1029},
 																						val:        "\n",
@@ -425,7 +424,7 @@ var g = &grammar{
 								pos: position{line: 52, col: 5, offset: 1171},
 								expr: &choiceExpr{
 									pos: position{line: 52, col: 6, offset: 1172},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonconfig58,
@@ -433,7 +432,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -478,7 +477,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -533,13 +532,13 @@ var g = &grammar{
 				run: (*parser).callonpluginSection1,
 				expr: &seqExpr{
 					pos: position{line: 84, col: 5, offset: 1936},
-					exprs: []interface{}{
+					exprs: []any{
 						&labeledExpr{
 							pos:   position{line: 84, col: 5, offset: 1936},
 							label: "pt",
 							expr: &choiceExpr{
 								pos: position{line: 108, col: 5, offset: 2405},
-								alternatives: []interface{}{
+								alternatives: []any{
 									&actionExpr{
 										pos: position{line: 108, col: 5, offset: 2405},
 										run: (*parser).callonpluginSection5,
@@ -584,7 +583,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonpluginSection15,
@@ -592,7 +591,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -637,7 +636,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -710,7 +709,7 @@ var g = &grammar{
 								pos: position{line: 52, col: 5, offset: 1171},
 								expr: &choiceExpr{
 									pos: position{line: 52, col: 6, offset: 1172},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonpluginSection44,
@@ -718,7 +717,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -763,7 +762,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -802,7 +801,7 @@ var g = &grammar{
 						},
 						&choiceExpr{
 							pos: position{line: 89, col: 9, offset: 2066},
-							alternatives: []interface{}{
+							alternatives: []any{
 								&litMatcher{
 									pos:        position{line: 89, col: 9, offset: 2066},
 									val:        "}",
@@ -824,7 +823,7 @@ var g = &grammar{
 			pos:  position{line: 100, col: 1, offset: 2279},
 			expr: &choiceExpr{
 				pos: position{line: 101, col: 5, offset: 2300},
-				alternatives: []interface{}{
+				alternatives: []any{
 					&ruleRefExpr{
 						pos:  position{line: 101, col: 5, offset: 2300},
 						name: "branch",
@@ -844,7 +843,7 @@ var g = &grammar{
 				run: (*parser).callonplugin1,
 				expr: &seqExpr{
 					pos: position{line: 135, col: 5, offset: 3015},
-					exprs: []interface{}{
+					exprs: []any{
 						&labeledExpr{
 							pos:   position{line: 135, col: 5, offset: 3015},
 							label: "comment",
@@ -852,7 +851,7 @@ var g = &grammar{
 								pos: position{line: 52, col: 5, offset: 1171},
 								expr: &choiceExpr{
 									pos: position{line: 52, col: 6, offset: 1172},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonplugin6,
@@ -860,7 +859,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -905,7 +904,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -947,7 +946,7 @@ var g = &grammar{
 							label: "name",
 							expr: &choiceExpr{
 								pos: position{line: 159, col: 7, offset: 3647},
-								alternatives: []interface{}{
+								alternatives: []any{
 									&actionExpr{
 										pos: position{line: 159, col: 7, offset: 3647},
 										run: (*parser).callonplugin27,
@@ -977,7 +976,7 @@ var g = &grammar{
 													label: "str",
 													expr: &choiceExpr{
 														pos: position{line: 234, col: 11, offset: 5286},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&actionExpr{
 																pos: position{line: 234, col: 11, offset: 5286},
 																run: (*parser).callonplugin35,
@@ -989,7 +988,7 @@ var g = &grammar{
 																		run: (*parser).callonplugin37,
 																		expr: &seqExpr{
 																			pos: position{line: 208, col: 7, offset: 4706},
-																			exprs: []interface{}{
+																			exprs: []any{
 																				&litMatcher{
 																					pos:        position{line: 208, col: 7, offset: 4706},
 																					val:        "\"",
@@ -1000,7 +999,7 @@ var g = &grammar{
 																					pos: position{line: 208, col: 11, offset: 4710},
 																					expr: &choiceExpr{
 																						pos: position{line: 208, col: 13, offset: 4712},
-																						alternatives: []interface{}{
+																						alternatives: []any{
 																							&litMatcher{
 																								pos:        position{line: 208, col: 13, offset: 4712},
 																								val:        "\\\"",
@@ -1009,7 +1008,7 @@ var g = &grammar{
 																							},
 																							&seqExpr{
 																								pos: position{line: 208, col: 20, offset: 4719},
-																								exprs: []interface{}{
+																								exprs: []any{
 																									&notExpr{
 																										pos: position{line: 208, col: 20, offset: 4719},
 																										expr: &litMatcher{
@@ -1029,7 +1028,7 @@ var g = &grammar{
 																				},
 																				&choiceExpr{
 																					pos: position{line: 209, col: 9, offset: 4739},
-																					alternatives: []interface{}{
+																					alternatives: []any{
 																						&litMatcher{
 																							pos:        position{line: 209, col: 9, offset: 4739},
 																							val:        "\"",
@@ -1058,7 +1057,7 @@ var g = &grammar{
 																		run: (*parser).callonplugin52,
 																		expr: &seqExpr{
 																			pos: position{line: 221, col: 7, offset: 5015},
-																			exprs: []interface{}{
+																			exprs: []any{
 																				&litMatcher{
 																					pos:        position{line: 221, col: 7, offset: 5015},
 																					val:        "'",
@@ -1069,7 +1068,7 @@ var g = &grammar{
 																					pos: position{line: 221, col: 11, offset: 5019},
 																					expr: &choiceExpr{
 																						pos: position{line: 221, col: 13, offset: 5021},
-																						alternatives: []interface{}{
+																						alternatives: []any{
 																							&litMatcher{
 																								pos:        position{line: 221, col: 13, offset: 5021},
 																								val:        "\\'",
@@ -1078,7 +1077,7 @@ var g = &grammar{
 																							},
 																							&seqExpr{
 																								pos: position{line: 221, col: 20, offset: 5028},
-																								exprs: []interface{}{
+																								exprs: []any{
 																									&notExpr{
 																										pos: position{line: 221, col: 20, offset: 5028},
 																										expr: &litMatcher{
@@ -1098,7 +1097,7 @@ var g = &grammar{
 																				},
 																				&choiceExpr{
 																					pos: position{line: 222, col: 9, offset: 5048},
-																					alternatives: []interface{}{
+																					alternatives: []any{
 																						&litMatcher{
 																							pos:        position{line: 222, col: 9, offset: 5048},
 																							val:        "'",
@@ -1132,7 +1131,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonplugin68,
@@ -1140,7 +1139,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -1185,7 +1184,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -1242,7 +1241,7 @@ var g = &grammar{
 									run: (*parser).callonplugin91,
 									expr: &seqExpr{
 										pos: position{line: 136, col: 9, offset: 3063},
-										exprs: []interface{}{
+										exprs: []any{
 											&labeledExpr{
 												pos:   position{line: 136, col: 9, offset: 3063},
 												label: "comment",
@@ -1250,7 +1249,7 @@ var g = &grammar{
 													pos: position{line: 52, col: 5, offset: 1171},
 													expr: &choiceExpr{
 														pos: position{line: 52, col: 6, offset: 1172},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&actionExpr{
 																pos: position{line: 43, col: 5, offset: 996},
 																run: (*parser).callonplugin96,
@@ -1258,7 +1257,7 @@ var g = &grammar{
 																	pos: position{line: 43, col: 5, offset: 996},
 																	expr: &seqExpr{
 																		pos: position{line: 43, col: 6, offset: 997},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&zeroOrOneExpr{
 																				pos: position{line: 43, col: 6, offset: 997},
 																				expr: &actionExpr{
@@ -1303,7 +1302,7 @@ var g = &grammar{
 																			},
 																			&choiceExpr{
 																				pos: position{line: 43, col: 38, offset: 1029},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 43, col: 38, offset: 1029},
 																						val:        "\n",
@@ -1358,7 +1357,7 @@ var g = &grammar{
 														run: (*parser).callonplugin119,
 														expr: &seqExpr{
 															pos: position{line: 137, col: 13, offset: 3113},
-															exprs: []interface{}{
+															exprs: []any{
 																&actionExpr{
 																	pos: position{line: 69, col: 5, offset: 1563},
 																	run: (*parser).callonplugin121,
@@ -1380,7 +1379,7 @@ var g = &grammar{
 																		pos: position{line: 52, col: 5, offset: 1171},
 																		expr: &choiceExpr{
 																			pos: position{line: 52, col: 6, offset: 1172},
-																			alternatives: []interface{}{
+																			alternatives: []any{
 																				&actionExpr{
 																					pos: position{line: 43, col: 5, offset: 996},
 																					run: (*parser).callonplugin127,
@@ -1388,7 +1387,7 @@ var g = &grammar{
 																						pos: position{line: 43, col: 5, offset: 996},
 																						expr: &seqExpr{
 																							pos: position{line: 43, col: 6, offset: 997},
-																							exprs: []interface{}{
+																							exprs: []any{
 																								&zeroOrOneExpr{
 																									pos: position{line: 43, col: 6, offset: 997},
 																									expr: &actionExpr{
@@ -1433,7 +1432,7 @@ var g = &grammar{
 																								},
 																								&choiceExpr{
 																									pos: position{line: 43, col: 38, offset: 1029},
-																									alternatives: []interface{}{
+																									alternatives: []any{
 																										&litMatcher{
 																											pos:        position{line: 43, col: 38, offset: 1029},
 																											val:        "\n",
@@ -1495,7 +1494,7 @@ var g = &grammar{
 								pos: position{line: 52, col: 5, offset: 1171},
 								expr: &choiceExpr{
 									pos: position{line: 52, col: 6, offset: 1172},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonplugin151,
@@ -1503,7 +1502,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -1548,7 +1547,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -1587,7 +1586,7 @@ var g = &grammar{
 						},
 						&choiceExpr{
 							pos: position{line: 144, col: 9, offset: 3353},
-							alternatives: []interface{}{
+							alternatives: []any{
 								&litMatcher{
 									pos:        position{line: 144, col: 9, offset: 3353},
 									val:        "}",
@@ -1612,13 +1611,13 @@ var g = &grammar{
 				run: (*parser).callonattribute1,
 				expr: &seqExpr{
 					pos: position{line: 171, col: 5, offset: 3884},
-					exprs: []interface{}{
+					exprs: []any{
 						&labeledExpr{
 							pos:   position{line: 171, col: 5, offset: 3884},
 							label: "name",
 							expr: &choiceExpr{
 								pos: position{line: 159, col: 7, offset: 3647},
-								alternatives: []interface{}{
+								alternatives: []any{
 									&actionExpr{
 										pos: position{line: 159, col: 7, offset: 3647},
 										run: (*parser).callonattribute5,
@@ -1648,7 +1647,7 @@ var g = &grammar{
 													label: "str",
 													expr: &choiceExpr{
 														pos: position{line: 234, col: 11, offset: 5286},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&actionExpr{
 																pos: position{line: 234, col: 11, offset: 5286},
 																run: (*parser).callonattribute13,
@@ -1660,7 +1659,7 @@ var g = &grammar{
 																		run: (*parser).callonattribute15,
 																		expr: &seqExpr{
 																			pos: position{line: 208, col: 7, offset: 4706},
-																			exprs: []interface{}{
+																			exprs: []any{
 																				&litMatcher{
 																					pos:        position{line: 208, col: 7, offset: 4706},
 																					val:        "\"",
@@ -1671,7 +1670,7 @@ var g = &grammar{
 																					pos: position{line: 208, col: 11, offset: 4710},
 																					expr: &choiceExpr{
 																						pos: position{line: 208, col: 13, offset: 4712},
-																						alternatives: []interface{}{
+																						alternatives: []any{
 																							&litMatcher{
 																								pos:        position{line: 208, col: 13, offset: 4712},
 																								val:        "\\\"",
@@ -1680,7 +1679,7 @@ var g = &grammar{
 																							},
 																							&seqExpr{
 																								pos: position{line: 208, col: 20, offset: 4719},
-																								exprs: []interface{}{
+																								exprs: []any{
 																									&notExpr{
 																										pos: position{line: 208, col: 20, offset: 4719},
 																										expr: &litMatcher{
@@ -1700,7 +1699,7 @@ var g = &grammar{
 																				},
 																				&choiceExpr{
 																					pos: position{line: 209, col: 9, offset: 4739},
-																					alternatives: []interface{}{
+																					alternatives: []any{
 																						&litMatcher{
 																							pos:        position{line: 209, col: 9, offset: 4739},
 																							val:        "\"",
@@ -1729,7 +1728,7 @@ var g = &grammar{
 																		run: (*parser).callonattribute30,
 																		expr: &seqExpr{
 																			pos: position{line: 221, col: 7, offset: 5015},
-																			exprs: []interface{}{
+																			exprs: []any{
 																				&litMatcher{
 																					pos:        position{line: 221, col: 7, offset: 5015},
 																					val:        "'",
@@ -1740,7 +1739,7 @@ var g = &grammar{
 																					pos: position{line: 221, col: 11, offset: 5019},
 																					expr: &choiceExpr{
 																						pos: position{line: 221, col: 13, offset: 5021},
-																						alternatives: []interface{}{
+																						alternatives: []any{
 																							&litMatcher{
 																								pos:        position{line: 221, col: 13, offset: 5021},
 																								val:        "\\'",
@@ -1749,7 +1748,7 @@ var g = &grammar{
 																							},
 																							&seqExpr{
 																								pos: position{line: 221, col: 20, offset: 5028},
-																								exprs: []interface{}{
+																								exprs: []any{
 																									&notExpr{
 																										pos: position{line: 221, col: 20, offset: 5028},
 																										expr: &litMatcher{
@@ -1769,7 +1768,7 @@ var g = &grammar{
 																				},
 																				&choiceExpr{
 																					pos: position{line: 222, col: 9, offset: 5048},
-																					alternatives: []interface{}{
+																					alternatives: []any{
 																						&litMatcher{
 																							pos:        position{line: 222, col: 9, offset: 5048},
 																							val:        "'",
@@ -1803,7 +1802,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonattribute46,
@@ -1811,7 +1810,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -1856,7 +1855,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -1910,7 +1909,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonattribute70,
@@ -1918,7 +1917,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -1963,7 +1962,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -2021,7 +2020,7 @@ var g = &grammar{
 			pos:  position{line: 179, col: 1, offset: 4050},
 			expr: &choiceExpr{
 				pos: position{line: 180, col: 5, offset: 4062},
-				alternatives: []interface{}{
+				alternatives: []any{
 					&ruleRefExpr{
 						pos:  position{line: 180, col: 5, offset: 4062},
 						name: "plugin",
@@ -2031,7 +2030,7 @@ var g = &grammar{
 						run: (*parser).callonvalue3,
 						expr: &seqExpr{
 							pos: position{line: 199, col: 5, offset: 4498},
-							exprs: []interface{}{
+							exprs: []any{
 								&charClassMatcher{
 									pos:        position{line: 199, col: 5, offset: 4498},
 									val:        "[_A-Za-z]",
@@ -2062,7 +2061,7 @@ var g = &grammar{
 							label: "str",
 							expr: &choiceExpr{
 								pos: position{line: 234, col: 11, offset: 5286},
-								alternatives: []interface{}{
+								alternatives: []any{
 									&actionExpr{
 										pos: position{line: 234, col: 11, offset: 5286},
 										run: (*parser).callonvalue11,
@@ -2074,7 +2073,7 @@ var g = &grammar{
 												run: (*parser).callonvalue13,
 												expr: &seqExpr{
 													pos: position{line: 208, col: 7, offset: 4706},
-													exprs: []interface{}{
+													exprs: []any{
 														&litMatcher{
 															pos:        position{line: 208, col: 7, offset: 4706},
 															val:        "\"",
@@ -2085,7 +2084,7 @@ var g = &grammar{
 															pos: position{line: 208, col: 11, offset: 4710},
 															expr: &choiceExpr{
 																pos: position{line: 208, col: 13, offset: 4712},
-																alternatives: []interface{}{
+																alternatives: []any{
 																	&litMatcher{
 																		pos:        position{line: 208, col: 13, offset: 4712},
 																		val:        "\\\"",
@@ -2094,7 +2093,7 @@ var g = &grammar{
 																	},
 																	&seqExpr{
 																		pos: position{line: 208, col: 20, offset: 4719},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&notExpr{
 																				pos: position{line: 208, col: 20, offset: 4719},
 																				expr: &litMatcher{
@@ -2114,7 +2113,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 209, col: 9, offset: 4739},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 209, col: 9, offset: 4739},
 																	val:        "\"",
@@ -2143,7 +2142,7 @@ var g = &grammar{
 												run: (*parser).callonvalue28,
 												expr: &seqExpr{
 													pos: position{line: 221, col: 7, offset: 5015},
-													exprs: []interface{}{
+													exprs: []any{
 														&litMatcher{
 															pos:        position{line: 221, col: 7, offset: 5015},
 															val:        "'",
@@ -2154,7 +2153,7 @@ var g = &grammar{
 															pos: position{line: 221, col: 11, offset: 5019},
 															expr: &choiceExpr{
 																pos: position{line: 221, col: 13, offset: 5021},
-																alternatives: []interface{}{
+																alternatives: []any{
 																	&litMatcher{
 																		pos:        position{line: 221, col: 13, offset: 5021},
 																		val:        "\\'",
@@ -2163,7 +2162,7 @@ var g = &grammar{
 																	},
 																	&seqExpr{
 																		pos: position{line: 221, col: 20, offset: 5028},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&notExpr{
 																				pos: position{line: 221, col: 20, offset: 5028},
 																				expr: &litMatcher{
@@ -2183,7 +2182,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 222, col: 9, offset: 5048},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 222, col: 9, offset: 5048},
 																	val:        "'",
@@ -2210,7 +2209,7 @@ var g = &grammar{
 						run: (*parser).callonvalue41,
 						expr: &seqExpr{
 							pos: position{line: 261, col: 5, offset: 5861},
-							exprs: []interface{}{
+							exprs: []any{
 								&zeroOrOneExpr{
 									pos: position{line: 261, col: 5, offset: 5861},
 									expr: &litMatcher{
@@ -2234,7 +2233,7 @@ var g = &grammar{
 									pos: position{line: 261, col: 17, offset: 5873},
 									expr: &seqExpr{
 										pos: position{line: 261, col: 18, offset: 5874},
-										exprs: []interface{}{
+										exprs: []any{
 											&litMatcher{
 												pos:        position{line: 261, col: 18, offset: 5874},
 												val:        ".",
@@ -2280,7 +2279,7 @@ var g = &grammar{
 				run: (*parser).callonarray1,
 				expr: &seqExpr{
 					pos: position{line: 281, col: 5, offset: 6290},
-					exprs: []interface{}{
+					exprs: []any{
 						&litMatcher{
 							pos:        position{line: 281, col: 5, offset: 6290},
 							val:        "[",
@@ -2297,7 +2296,7 @@ var g = &grammar{
 									run: (*parser).callonarray6,
 									expr: &seqExpr{
 										pos: position{line: 282, col: 9, offset: 6311},
-										exprs: []interface{}{
+										exprs: []any{
 											&labeledExpr{
 												pos:   position{line: 282, col: 9, offset: 6311},
 												label: "comment",
@@ -2305,7 +2304,7 @@ var g = &grammar{
 													pos: position{line: 52, col: 5, offset: 1171},
 													expr: &choiceExpr{
 														pos: position{line: 52, col: 6, offset: 1172},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&actionExpr{
 																pos: position{line: 43, col: 5, offset: 996},
 																run: (*parser).callonarray11,
@@ -2313,7 +2312,7 @@ var g = &grammar{
 																	pos: position{line: 43, col: 5, offset: 996},
 																	expr: &seqExpr{
 																		pos: position{line: 43, col: 6, offset: 997},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&zeroOrOneExpr{
 																				pos: position{line: 43, col: 6, offset: 997},
 																				expr: &actionExpr{
@@ -2358,7 +2357,7 @@ var g = &grammar{
 																			},
 																			&choiceExpr{
 																				pos: position{line: 43, col: 38, offset: 1029},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 43, col: 38, offset: 1029},
 																						val:        "\n",
@@ -2413,7 +2412,7 @@ var g = &grammar{
 														run: (*parser).callonarray34,
 														expr: &seqExpr{
 															pos: position{line: 283, col: 13, offset: 6354},
-															exprs: []interface{}{
+															exprs: []any{
 																&actionExpr{
 																	pos: position{line: 58, col: 7, offset: 1366},
 																	run: (*parser).callonarray36,
@@ -2421,7 +2420,7 @@ var g = &grammar{
 																		pos: position{line: 58, col: 7, offset: 1366},
 																		expr: &choiceExpr{
 																			pos: position{line: 58, col: 8, offset: 1367},
-																			alternatives: []interface{}{
+																			alternatives: []any{
 																				&actionExpr{
 																					pos: position{line: 43, col: 5, offset: 996},
 																					run: (*parser).callonarray39,
@@ -2429,7 +2428,7 @@ var g = &grammar{
 																						pos: position{line: 43, col: 5, offset: 996},
 																						expr: &seqExpr{
 																							pos: position{line: 43, col: 6, offset: 997},
-																							exprs: []interface{}{
+																							exprs: []any{
 																								&zeroOrOneExpr{
 																									pos: position{line: 43, col: 6, offset: 997},
 																									expr: &actionExpr{
@@ -2474,7 +2473,7 @@ var g = &grammar{
 																								},
 																								&choiceExpr{
 																									pos: position{line: 43, col: 38, offset: 1029},
-																									alternatives: []interface{}{
+																									alternatives: []any{
 																										&litMatcher{
 																											pos:        position{line: 43, col: 38, offset: 1029},
 																											val:        "\n",
@@ -2528,7 +2527,7 @@ var g = &grammar{
 																		pos: position{line: 52, col: 5, offset: 1171},
 																		expr: &choiceExpr{
 																			pos: position{line: 52, col: 6, offset: 1172},
-																			alternatives: []interface{}{
+																			alternatives: []any{
 																				&actionExpr{
 																					pos: position{line: 43, col: 5, offset: 996},
 																					run: (*parser).callonarray63,
@@ -2536,7 +2535,7 @@ var g = &grammar{
 																						pos: position{line: 43, col: 5, offset: 996},
 																						expr: &seqExpr{
 																							pos: position{line: 43, col: 6, offset: 997},
-																							exprs: []interface{}{
+																							exprs: []any{
 																								&zeroOrOneExpr{
 																									pos: position{line: 43, col: 6, offset: 997},
 																									expr: &actionExpr{
@@ -2581,7 +2580,7 @@ var g = &grammar{
 																								},
 																								&choiceExpr{
 																									pos: position{line: 43, col: 38, offset: 1029},
-																									alternatives: []interface{}{
+																									alternatives: []any{
 																										&litMatcher{
 																											pos:        position{line: 43, col: 38, offset: 1029},
 																											val:        "\n",
@@ -2643,7 +2642,7 @@ var g = &grammar{
 								pos: position{line: 52, col: 5, offset: 1171},
 								expr: &choiceExpr{
 									pos: position{line: 52, col: 6, offset: 1172},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonarray87,
@@ -2651,7 +2650,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -2696,7 +2695,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -2735,7 +2734,7 @@ var g = &grammar{
 						},
 						&choiceExpr{
 							pos: position{line: 290, col: 9, offset: 6575},
-							alternatives: []interface{}{
+							alternatives: []any{
 								&litMatcher{
 									pos:        position{line: 290, col: 9, offset: 6575},
 									val:        "]",
@@ -2760,7 +2759,7 @@ var g = &grammar{
 				run: (*parser).callonhash1,
 				expr: &seqExpr{
 					pos: position{line: 309, col: 5, offset: 6931},
-					exprs: []interface{}{
+					exprs: []any{
 						&litMatcher{
 							pos:        position{line: 309, col: 5, offset: 6931},
 							val:        "{",
@@ -2785,7 +2784,7 @@ var g = &grammar{
 								pos: position{line: 52, col: 5, offset: 1171},
 								expr: &choiceExpr{
 									pos: position{line: 52, col: 6, offset: 1172},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonhash10,
@@ -2793,7 +2792,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -2838,7 +2837,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -2877,7 +2876,7 @@ var g = &grammar{
 						},
 						&choiceExpr{
 							pos: position{line: 310, col: 9, offset: 6982},
-							alternatives: []interface{}{
+							alternatives: []any{
 								&litMatcher{
 									pos:        position{line: 310, col: 9, offset: 6982},
 									val:        "}",
@@ -2902,7 +2901,7 @@ var g = &grammar{
 				run: (*parser).callonhashentries1,
 				expr: &seqExpr{
 					pos: position{line: 323, col: 5, offset: 7261},
-					exprs: []interface{}{
+					exprs: []any{
 						&labeledExpr{
 							pos:   position{line: 323, col: 5, offset: 7261},
 							label: "hashentry",
@@ -2921,7 +2920,7 @@ var g = &grammar{
 									run: (*parser).callonhashentries7,
 									expr: &seqExpr{
 										pos: position{line: 324, col: 9, offset: 7304},
-										exprs: []interface{}{
+										exprs: []any{
 											&actionExpr{
 												pos: position{line: 69, col: 5, offset: 1563},
 												run: (*parser).callonhashentries9,
@@ -2961,7 +2960,7 @@ var g = &grammar{
 				run: (*parser).callonhashentry1,
 				expr: &seqExpr{
 					pos: position{line: 337, col: 5, offset: 7597},
-					exprs: []interface{}{
+					exprs: []any{
 						&labeledExpr{
 							pos:   position{line: 337, col: 5, offset: 7597},
 							label: "comment",
@@ -2969,7 +2968,7 @@ var g = &grammar{
 								pos: position{line: 52, col: 5, offset: 1171},
 								expr: &choiceExpr{
 									pos: position{line: 52, col: 6, offset: 1172},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonhashentry6,
@@ -2977,7 +2976,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -3022,7 +3021,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -3064,13 +3063,13 @@ var g = &grammar{
 							label: "name",
 							expr: &choiceExpr{
 								pos: position{line: 337, col: 21, offset: 7613},
-								alternatives: []interface{}{
+								alternatives: []any{
 									&actionExpr{
 										pos: position{line: 261, col: 5, offset: 5861},
 										run: (*parser).callonhashentry27,
 										expr: &seqExpr{
 											pos: position{line: 261, col: 5, offset: 5861},
-											exprs: []interface{}{
+											exprs: []any{
 												&zeroOrOneExpr{
 													pos: position{line: 261, col: 5, offset: 5861},
 													expr: &litMatcher{
@@ -3094,7 +3093,7 @@ var g = &grammar{
 													pos: position{line: 261, col: 17, offset: 5873},
 													expr: &seqExpr{
 														pos: position{line: 261, col: 18, offset: 5874},
-														exprs: []interface{}{
+														exprs: []any{
 															&litMatcher{
 																pos:        position{line: 261, col: 18, offset: 5874},
 																val:        ".",
@@ -3122,7 +3121,7 @@ var g = &grammar{
 										run: (*parser).callonhashentry38,
 										expr: &seqExpr{
 											pos: position{line: 199, col: 5, offset: 4498},
-											exprs: []interface{}{
+											exprs: []any{
 												&charClassMatcher{
 													pos:        position{line: 199, col: 5, offset: 4498},
 													val:        "[_A-Za-z]",
@@ -3153,7 +3152,7 @@ var g = &grammar{
 											label: "str",
 											expr: &choiceExpr{
 												pos: position{line: 234, col: 11, offset: 5286},
-												alternatives: []interface{}{
+												alternatives: []any{
 													&actionExpr{
 														pos: position{line: 234, col: 11, offset: 5286},
 														run: (*parser).callonhashentry46,
@@ -3165,7 +3164,7 @@ var g = &grammar{
 																run: (*parser).callonhashentry48,
 																expr: &seqExpr{
 																	pos: position{line: 208, col: 7, offset: 4706},
-																	exprs: []interface{}{
+																	exprs: []any{
 																		&litMatcher{
 																			pos:        position{line: 208, col: 7, offset: 4706},
 																			val:        "\"",
@@ -3176,7 +3175,7 @@ var g = &grammar{
 																			pos: position{line: 208, col: 11, offset: 4710},
 																			expr: &choiceExpr{
 																				pos: position{line: 208, col: 13, offset: 4712},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 208, col: 13, offset: 4712},
 																						val:        "\\\"",
@@ -3185,7 +3184,7 @@ var g = &grammar{
 																					},
 																					&seqExpr{
 																						pos: position{line: 208, col: 20, offset: 4719},
-																						exprs: []interface{}{
+																						exprs: []any{
 																							&notExpr{
 																								pos: position{line: 208, col: 20, offset: 4719},
 																								expr: &litMatcher{
@@ -3205,7 +3204,7 @@ var g = &grammar{
 																		},
 																		&choiceExpr{
 																			pos: position{line: 209, col: 9, offset: 4739},
-																			alternatives: []interface{}{
+																			alternatives: []any{
 																				&litMatcher{
 																					pos:        position{line: 209, col: 9, offset: 4739},
 																					val:        "\"",
@@ -3234,7 +3233,7 @@ var g = &grammar{
 																run: (*parser).callonhashentry63,
 																expr: &seqExpr{
 																	pos: position{line: 221, col: 7, offset: 5015},
-																	exprs: []interface{}{
+																	exprs: []any{
 																		&litMatcher{
 																			pos:        position{line: 221, col: 7, offset: 5015},
 																			val:        "'",
@@ -3245,7 +3244,7 @@ var g = &grammar{
 																			pos: position{line: 221, col: 11, offset: 5019},
 																			expr: &choiceExpr{
 																				pos: position{line: 221, col: 13, offset: 5021},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 221, col: 13, offset: 5021},
 																						val:        "\\'",
@@ -3254,7 +3253,7 @@ var g = &grammar{
 																					},
 																					&seqExpr{
 																						pos: position{line: 221, col: 20, offset: 5028},
-																						exprs: []interface{}{
+																						exprs: []any{
 																							&notExpr{
 																								pos: position{line: 221, col: 20, offset: 5028},
 																								expr: &litMatcher{
@@ -3274,7 +3273,7 @@ var g = &grammar{
 																		},
 																		&choiceExpr{
 																			pos: position{line: 222, col: 9, offset: 5048},
-																			alternatives: []interface{}{
+																			alternatives: []any{
 																				&litMatcher{
 																					pos:        position{line: 222, col: 9, offset: 5048},
 																					val:        "'",
@@ -3306,7 +3305,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonhashentry79,
@@ -3314,7 +3313,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -3359,7 +3358,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -3413,7 +3412,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonhashentry103,
@@ -3421,7 +3420,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -3466,7 +3465,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -3527,7 +3526,7 @@ var g = &grammar{
 				run: (*parser).callonbranch1,
 				expr: &seqExpr{
 					pos: position{line: 351, col: 5, offset: 7910},
-					exprs: []interface{}{
+					exprs: []any{
 						&labeledExpr{
 							pos:   position{line: 351, col: 5, offset: 7910},
 							label: "ifComment",
@@ -3535,7 +3534,7 @@ var g = &grammar{
 								pos: position{line: 52, col: 5, offset: 1171},
 								expr: &choiceExpr{
 									pos: position{line: 52, col: 6, offset: 1172},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonbranch6,
@@ -3543,7 +3542,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -3588,7 +3587,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -3643,7 +3642,7 @@ var g = &grammar{
 									run: (*parser).callonbranch29,
 									expr: &seqExpr{
 										pos: position{line: 352, col: 9, offset: 7960},
-										exprs: []interface{}{
+										exprs: []any{
 											&labeledExpr{
 												pos:   position{line: 352, col: 9, offset: 7960},
 												label: "eibComment",
@@ -3651,7 +3650,7 @@ var g = &grammar{
 													pos: position{line: 52, col: 5, offset: 1171},
 													expr: &choiceExpr{
 														pos: position{line: 52, col: 6, offset: 1172},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&actionExpr{
 																pos: position{line: 43, col: 5, offset: 996},
 																run: (*parser).callonbranch34,
@@ -3659,7 +3658,7 @@ var g = &grammar{
 																	pos: position{line: 43, col: 5, offset: 996},
 																	expr: &seqExpr{
 																		pos: position{line: 43, col: 6, offset: 997},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&zeroOrOneExpr{
 																				pos: position{line: 43, col: 6, offset: 997},
 																				expr: &actionExpr{
@@ -3704,7 +3703,7 @@ var g = &grammar{
 																			},
 																			&choiceExpr{
 																				pos: position{line: 43, col: 38, offset: 1029},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 43, col: 38, offset: 1029},
 																						val:        "\n",
@@ -3764,7 +3763,7 @@ var g = &grammar{
 									run: (*parser).callonbranch57,
 									expr: &seqExpr{
 										pos: position{line: 356, col: 13, offset: 8091},
-										exprs: []interface{}{
+										exprs: []any{
 											&labeledExpr{
 												pos:   position{line: 356, col: 13, offset: 8091},
 												label: "ebComment",
@@ -3772,7 +3771,7 @@ var g = &grammar{
 													pos: position{line: 52, col: 5, offset: 1171},
 													expr: &choiceExpr{
 														pos: position{line: 52, col: 6, offset: 1172},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&actionExpr{
 																pos: position{line: 43, col: 5, offset: 996},
 																run: (*parser).callonbranch62,
@@ -3780,7 +3779,7 @@ var g = &grammar{
 																	pos: position{line: 43, col: 5, offset: 996},
 																	expr: &seqExpr{
 																		pos: position{line: 43, col: 6, offset: 997},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&zeroOrOneExpr{
 																				pos: position{line: 43, col: 6, offset: 997},
 																				expr: &actionExpr{
@@ -3825,7 +3824,7 @@ var g = &grammar{
 																			},
 																			&choiceExpr{
 																				pos: position{line: 43, col: 38, offset: 1029},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 43, col: 38, offset: 1029},
 																						val:        "\n",
@@ -3887,7 +3886,7 @@ var g = &grammar{
 				run: (*parser).callonifCond1,
 				expr: &seqExpr{
 					pos: position{line: 372, col: 5, offset: 8528},
-					exprs: []interface{}{
+					exprs: []any{
 						&litMatcher{
 							pos:        position{line: 372, col: 5, offset: 8528},
 							val:        "if",
@@ -3901,7 +3900,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonifCond7,
@@ -3909,7 +3908,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -3954,7 +3953,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -4010,7 +4009,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonifCond32,
@@ -4018,7 +4017,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -4063,7 +4062,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -4120,7 +4119,7 @@ var g = &grammar{
 									run: (*parser).callonifCond55,
 									expr: &seqExpr{
 										pos: position{line: 373, col: 13, offset: 8577},
-										exprs: []interface{}{
+										exprs: []any{
 											&labeledExpr{
 												pos:   position{line: 373, col: 13, offset: 8577},
 												label: "comment",
@@ -4128,7 +4127,7 @@ var g = &grammar{
 													pos: position{line: 52, col: 5, offset: 1171},
 													expr: &choiceExpr{
 														pos: position{line: 52, col: 6, offset: 1172},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&actionExpr{
 																pos: position{line: 43, col: 5, offset: 996},
 																run: (*parser).callonifCond60,
@@ -4136,7 +4135,7 @@ var g = &grammar{
 																	pos: position{line: 43, col: 5, offset: 996},
 																	expr: &seqExpr{
 																		pos: position{line: 43, col: 6, offset: 997},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&zeroOrOneExpr{
 																				pos: position{line: 43, col: 6, offset: 997},
 																				expr: &actionExpr{
@@ -4181,7 +4180,7 @@ var g = &grammar{
 																			},
 																			&choiceExpr{
 																				pos: position{line: 43, col: 38, offset: 1029},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 43, col: 38, offset: 1029},
 																						val:        "\n",
@@ -4238,7 +4237,7 @@ var g = &grammar{
 								pos: position{line: 52, col: 5, offset: 1171},
 								expr: &choiceExpr{
 									pos: position{line: 52, col: 6, offset: 1172},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonifCond84,
@@ -4246,7 +4245,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -4291,7 +4290,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -4330,7 +4329,7 @@ var g = &grammar{
 						},
 						&choiceExpr{
 							pos: position{line: 377, col: 13, offset: 8724},
-							alternatives: []interface{}{
+							alternatives: []any{
 								&litMatcher{
 									pos:        position{line: 377, col: 13, offset: 8724},
 									val:        "}",
@@ -4355,7 +4354,7 @@ var g = &grammar{
 				run: (*parser).callonelseIf1,
 				expr: &seqExpr{
 					pos: position{line: 393, col: 5, offset: 9160},
-					exprs: []interface{}{
+					exprs: []any{
 						&litMatcher{
 							pos:        position{line: 393, col: 5, offset: 9160},
 							val:        "else",
@@ -4369,7 +4368,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonelseIf7,
@@ -4377,7 +4376,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -4422,7 +4421,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -4476,7 +4475,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonelseIf31,
@@ -4484,7 +4483,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -4529,7 +4528,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -4585,7 +4584,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonelseIf56,
@@ -4593,7 +4592,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -4638,7 +4637,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -4695,7 +4694,7 @@ var g = &grammar{
 									run: (*parser).callonelseIf79,
 									expr: &seqExpr{
 										pos: position{line: 394, col: 9, offset: 9215},
-										exprs: []interface{}{
+										exprs: []any{
 											&labeledExpr{
 												pos:   position{line: 394, col: 9, offset: 9215},
 												label: "comment",
@@ -4703,7 +4702,7 @@ var g = &grammar{
 													pos: position{line: 52, col: 5, offset: 1171},
 													expr: &choiceExpr{
 														pos: position{line: 52, col: 6, offset: 1172},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&actionExpr{
 																pos: position{line: 43, col: 5, offset: 996},
 																run: (*parser).callonelseIf84,
@@ -4711,7 +4710,7 @@ var g = &grammar{
 																	pos: position{line: 43, col: 5, offset: 996},
 																	expr: &seqExpr{
 																		pos: position{line: 43, col: 6, offset: 997},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&zeroOrOneExpr{
 																				pos: position{line: 43, col: 6, offset: 997},
 																				expr: &actionExpr{
@@ -4756,7 +4755,7 @@ var g = &grammar{
 																			},
 																			&choiceExpr{
 																				pos: position{line: 43, col: 38, offset: 1029},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 43, col: 38, offset: 1029},
 																						val:        "\n",
@@ -4813,7 +4812,7 @@ var g = &grammar{
 								pos: position{line: 52, col: 5, offset: 1171},
 								expr: &choiceExpr{
 									pos: position{line: 52, col: 6, offset: 1172},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonelseIf108,
@@ -4821,7 +4820,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -4866,7 +4865,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -4905,7 +4904,7 @@ var g = &grammar{
 						},
 						&choiceExpr{
 							pos: position{line: 398, col: 9, offset: 9346},
-							alternatives: []interface{}{
+							alternatives: []any{
 								&litMatcher{
 									pos:        position{line: 398, col: 9, offset: 9346},
 									val:        "}",
@@ -4930,7 +4929,7 @@ var g = &grammar{
 				run: (*parser).callonelseCond1,
 				expr: &seqExpr{
 					pos: position{line: 414, col: 5, offset: 9752},
-					exprs: []interface{}{
+					exprs: []any{
 						&litMatcher{
 							pos:        position{line: 414, col: 5, offset: 9752},
 							val:        "else",
@@ -4944,7 +4943,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonelseCond7,
@@ -4952,7 +4951,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -4997,7 +4996,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -5054,7 +5053,7 @@ var g = &grammar{
 									run: (*parser).callonelseCond30,
 									expr: &seqExpr{
 										pos: position{line: 415, col: 9, offset: 9781},
-										exprs: []interface{}{
+										exprs: []any{
 											&labeledExpr{
 												pos:   position{line: 415, col: 9, offset: 9781},
 												label: "comment",
@@ -5062,7 +5061,7 @@ var g = &grammar{
 													pos: position{line: 52, col: 5, offset: 1171},
 													expr: &choiceExpr{
 														pos: position{line: 52, col: 6, offset: 1172},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&actionExpr{
 																pos: position{line: 43, col: 5, offset: 996},
 																run: (*parser).callonelseCond35,
@@ -5070,7 +5069,7 @@ var g = &grammar{
 																	pos: position{line: 43, col: 5, offset: 996},
 																	expr: &seqExpr{
 																		pos: position{line: 43, col: 6, offset: 997},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&zeroOrOneExpr{
 																				pos: position{line: 43, col: 6, offset: 997},
 																				expr: &actionExpr{
@@ -5115,7 +5114,7 @@ var g = &grammar{
 																			},
 																			&choiceExpr{
 																				pos: position{line: 43, col: 38, offset: 1029},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 43, col: 38, offset: 1029},
 																						val:        "\n",
@@ -5172,7 +5171,7 @@ var g = &grammar{
 								pos: position{line: 52, col: 5, offset: 1171},
 								expr: &choiceExpr{
 									pos: position{line: 52, col: 6, offset: 1172},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonelseCond59,
@@ -5180,7 +5179,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -5225,7 +5224,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -5264,7 +5263,7 @@ var g = &grammar{
 						},
 						&choiceExpr{
 							pos: position{line: 419, col: 9, offset: 9912},
-							alternatives: []interface{}{
+							alternatives: []any{
 								&litMatcher{
 									pos:        position{line: 419, col: 9, offset: 9912},
 									val:        "}",
@@ -5289,7 +5288,7 @@ var g = &grammar{
 				run: (*parser).calloncondition1,
 				expr: &seqExpr{
 					pos: position{line: 432, col: 5, offset: 10199},
-					exprs: []interface{}{
+					exprs: []any{
 						&labeledExpr{
 							pos:   position{line: 432, col: 5, offset: 10199},
 							label: "cond",
@@ -5308,7 +5307,7 @@ var g = &grammar{
 									run: (*parser).calloncondition7,
 									expr: &seqExpr{
 										pos: position{line: 433, col: 9, offset: 10231},
-										exprs: []interface{}{
+										exprs: []any{
 											&actionExpr{
 												pos: position{line: 58, col: 7, offset: 1366},
 												run: (*parser).calloncondition9,
@@ -5316,7 +5315,7 @@ var g = &grammar{
 													pos: position{line: 58, col: 7, offset: 1366},
 													expr: &choiceExpr{
 														pos: position{line: 58, col: 8, offset: 1367},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&actionExpr{
 																pos: position{line: 43, col: 5, offset: 996},
 																run: (*parser).calloncondition12,
@@ -5324,7 +5323,7 @@ var g = &grammar{
 																	pos: position{line: 43, col: 5, offset: 996},
 																	expr: &seqExpr{
 																		pos: position{line: 43, col: 6, offset: 997},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&zeroOrOneExpr{
 																				pos: position{line: 43, col: 6, offset: 997},
 																				expr: &actionExpr{
@@ -5369,7 +5368,7 @@ var g = &grammar{
 																			},
 																			&choiceExpr{
 																				pos: position{line: 43, col: 38, offset: 1029},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 43, col: 38, offset: 1029},
 																						val:        "\n",
@@ -5418,7 +5417,7 @@ var g = &grammar{
 													run: (*parser).calloncondition33,
 													expr: &choiceExpr{
 														pos: position{line: 619, col: 6, offset: 14581},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&litMatcher{
 																pos:        position{line: 619, col: 6, offset: 14581},
 																val:        "and",
@@ -5458,7 +5457,7 @@ var g = &grammar{
 													pos: position{line: 58, col: 7, offset: 1366},
 													expr: &choiceExpr{
 														pos: position{line: 58, col: 8, offset: 1367},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&actionExpr{
 																pos: position{line: 43, col: 5, offset: 996},
 																run: (*parser).calloncondition43,
@@ -5466,7 +5465,7 @@ var g = &grammar{
 																	pos: position{line: 43, col: 5, offset: 996},
 																	expr: &seqExpr{
 																		pos: position{line: 43, col: 6, offset: 997},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&zeroOrOneExpr{
 																				pos: position{line: 43, col: 6, offset: 997},
 																				expr: &actionExpr{
@@ -5511,7 +5510,7 @@ var g = &grammar{
 																			},
 																			&choiceExpr{
 																				pos: position{line: 43, col: 38, offset: 1029},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 43, col: 38, offset: 1029},
 																						val:        "\n",
@@ -5574,13 +5573,13 @@ var g = &grammar{
 			pos:  position{line: 452, col: 1, offset: 10664},
 			expr: &choiceExpr{
 				pos: position{line: 454, col: 9, offset: 10691},
-				alternatives: []interface{}{
+				alternatives: []any{
 					&actionExpr{
 						pos: position{line: 455, col: 13, offset: 10705},
 						run: (*parser).callonexpression2,
 						expr: &seqExpr{
 							pos: position{line: 455, col: 13, offset: 10705},
-							exprs: []interface{}{
+							exprs: []any{
 								&litMatcher{
 									pos:        position{line: 455, col: 13, offset: 10705},
 									val:        "(",
@@ -5594,7 +5593,7 @@ var g = &grammar{
 										pos: position{line: 58, col: 7, offset: 1366},
 										expr: &choiceExpr{
 											pos: position{line: 58, col: 8, offset: 1367},
-											alternatives: []interface{}{
+											alternatives: []any{
 												&actionExpr{
 													pos: position{line: 43, col: 5, offset: 996},
 													run: (*parser).callonexpression8,
@@ -5602,7 +5601,7 @@ var g = &grammar{
 														pos: position{line: 43, col: 5, offset: 996},
 														expr: &seqExpr{
 															pos: position{line: 43, col: 6, offset: 997},
-															exprs: []interface{}{
+															exprs: []any{
 																&zeroOrOneExpr{
 																	pos: position{line: 43, col: 6, offset: 997},
 																	expr: &actionExpr{
@@ -5647,7 +5646,7 @@ var g = &grammar{
 																},
 																&choiceExpr{
 																	pos: position{line: 43, col: 38, offset: 1029},
-																	alternatives: []interface{}{
+																	alternatives: []any{
 																		&litMatcher{
 																			pos:        position{line: 43, col: 38, offset: 1029},
 																			val:        "\n",
@@ -5703,7 +5702,7 @@ var g = &grammar{
 										pos: position{line: 58, col: 7, offset: 1366},
 										expr: &choiceExpr{
 											pos: position{line: 58, col: 8, offset: 1367},
-											alternatives: []interface{}{
+											alternatives: []any{
 												&actionExpr{
 													pos: position{line: 43, col: 5, offset: 996},
 													run: (*parser).callonexpression33,
@@ -5711,7 +5710,7 @@ var g = &grammar{
 														pos: position{line: 43, col: 5, offset: 996},
 														expr: &seqExpr{
 															pos: position{line: 43, col: 6, offset: 997},
-															exprs: []interface{}{
+															exprs: []any{
 																&zeroOrOneExpr{
 																	pos: position{line: 43, col: 6, offset: 997},
 																	expr: &actionExpr{
@@ -5756,7 +5755,7 @@ var g = &grammar{
 																},
 																&choiceExpr{
 																	pos: position{line: 43, col: 38, offset: 1029},
-																	alternatives: []interface{}{
+																	alternatives: []any{
 																		&litMatcher{
 																			pos:        position{line: 43, col: 38, offset: 1029},
 																			val:        "\n",
@@ -5846,13 +5845,13 @@ var g = &grammar{
 			pos:  position{line: 477, col: 1, offset: 11230},
 			expr: &choiceExpr{
 				pos: position{line: 479, col: 9, offset: 11265},
-				alternatives: []interface{}{
+				alternatives: []any{
 					&actionExpr{
 						pos: position{line: 480, col: 13, offset: 11279},
 						run: (*parser).callonnegativeExpression2,
 						expr: &seqExpr{
 							pos: position{line: 480, col: 13, offset: 11279},
-							exprs: []interface{}{
+							exprs: []any{
 								&litMatcher{
 									pos:        position{line: 480, col: 13, offset: 11279},
 									val:        "!",
@@ -5866,7 +5865,7 @@ var g = &grammar{
 										pos: position{line: 58, col: 7, offset: 1366},
 										expr: &choiceExpr{
 											pos: position{line: 58, col: 8, offset: 1367},
-											alternatives: []interface{}{
+											alternatives: []any{
 												&actionExpr{
 													pos: position{line: 43, col: 5, offset: 996},
 													run: (*parser).callonnegativeExpression8,
@@ -5874,7 +5873,7 @@ var g = &grammar{
 														pos: position{line: 43, col: 5, offset: 996},
 														expr: &seqExpr{
 															pos: position{line: 43, col: 6, offset: 997},
-															exprs: []interface{}{
+															exprs: []any{
 																&zeroOrOneExpr{
 																	pos: position{line: 43, col: 6, offset: 997},
 																	expr: &actionExpr{
@@ -5919,7 +5918,7 @@ var g = &grammar{
 																},
 																&choiceExpr{
 																	pos: position{line: 43, col: 38, offset: 1029},
-																	alternatives: []interface{}{
+																	alternatives: []any{
 																		&litMatcher{
 																			pos:        position{line: 43, col: 38, offset: 1029},
 																			val:        "\n",
@@ -5973,7 +5972,7 @@ var g = &grammar{
 										pos: position{line: 58, col: 7, offset: 1366},
 										expr: &choiceExpr{
 											pos: position{line: 58, col: 8, offset: 1367},
-											alternatives: []interface{}{
+											alternatives: []any{
 												&actionExpr{
 													pos: position{line: 43, col: 5, offset: 996},
 													run: (*parser).callonnegativeExpression32,
@@ -5981,7 +5980,7 @@ var g = &grammar{
 														pos: position{line: 43, col: 5, offset: 996},
 														expr: &seqExpr{
 															pos: position{line: 43, col: 6, offset: 997},
-															exprs: []interface{}{
+															exprs: []any{
 																&zeroOrOneExpr{
 																	pos: position{line: 43, col: 6, offset: 997},
 																	expr: &actionExpr{
@@ -6026,7 +6025,7 @@ var g = &grammar{
 																},
 																&choiceExpr{
 																	pos: position{line: 43, col: 38, offset: 1029},
-																	alternatives: []interface{}{
+																	alternatives: []any{
 																		&litMatcher{
 																			pos:        position{line: 43, col: 38, offset: 1029},
 																			val:        "\n",
@@ -6082,7 +6081,7 @@ var g = &grammar{
 										pos: position{line: 58, col: 7, offset: 1366},
 										expr: &choiceExpr{
 											pos: position{line: 58, col: 8, offset: 1367},
-											alternatives: []interface{}{
+											alternatives: []any{
 												&actionExpr{
 													pos: position{line: 43, col: 5, offset: 996},
 													run: (*parser).callonnegativeExpression57,
@@ -6090,7 +6089,7 @@ var g = &grammar{
 														pos: position{line: 43, col: 5, offset: 996},
 														expr: &seqExpr{
 															pos: position{line: 43, col: 6, offset: 997},
-															exprs: []interface{}{
+															exprs: []any{
 																&zeroOrOneExpr{
 																	pos: position{line: 43, col: 6, offset: 997},
 																	expr: &actionExpr{
@@ -6135,7 +6134,7 @@ var g = &grammar{
 																},
 																&choiceExpr{
 																	pos: position{line: 43, col: 38, offset: 1029},
-																	alternatives: []interface{}{
+																	alternatives: []any{
 																		&litMatcher{
 																			pos:        position{line: 43, col: 38, offset: 1029},
 																			val:        "\n",
@@ -6178,7 +6177,7 @@ var g = &grammar{
 								},
 								&choiceExpr{
 									pos: position{line: 481, col: 17, offset: 11329},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&litMatcher{
 											pos:        position{line: 481, col: 17, offset: 11329},
 											val:        ")",
@@ -6199,7 +6198,7 @@ var g = &grammar{
 						run: (*parser).callonnegativeExpression80,
 						expr: &seqExpr{
 							pos: position{line: 489, col: 11, offset: 11536},
-							exprs: []interface{}{
+							exprs: []any{
 								&litMatcher{
 									pos:        position{line: 489, col: 11, offset: 11536},
 									val:        "!",
@@ -6213,7 +6212,7 @@ var g = &grammar{
 										pos: position{line: 58, col: 7, offset: 1366},
 										expr: &choiceExpr{
 											pos: position{line: 58, col: 8, offset: 1367},
-											alternatives: []interface{}{
+											alternatives: []any{
 												&actionExpr{
 													pos: position{line: 43, col: 5, offset: 996},
 													run: (*parser).callonnegativeExpression86,
@@ -6221,7 +6220,7 @@ var g = &grammar{
 														pos: position{line: 43, col: 5, offset: 996},
 														expr: &seqExpr{
 															pos: position{line: 43, col: 6, offset: 997},
-															exprs: []interface{}{
+															exprs: []any{
 																&zeroOrOneExpr{
 																	pos: position{line: 43, col: 6, offset: 997},
 																	expr: &actionExpr{
@@ -6266,7 +6265,7 @@ var g = &grammar{
 																},
 																&choiceExpr{
 																	pos: position{line: 43, col: 38, offset: 1029},
-																	alternatives: []interface{}{
+																	alternatives: []any{
 																		&litMatcher{
 																			pos:        position{line: 43, col: 38, offset: 1029},
 																			val:        "\n",
@@ -6323,7 +6322,7 @@ var g = &grammar{
 													run: (*parser).callonnegativeExpression110,
 													expr: &seqExpr{
 														pos: position{line: 641, col: 5, offset: 15045},
-														exprs: []interface{}{
+														exprs: []any{
 															&litMatcher{
 																pos:        position{line: 641, col: 5, offset: 15045},
 																val:        "[",
@@ -6342,7 +6341,7 @@ var g = &grammar{
 															},
 															&choiceExpr{
 																pos: position{line: 642, col: 9, offset: 15068},
-																alternatives: []interface{}{
+																alternatives: []any{
 																	&litMatcher{
 																		pos:        position{line: 642, col: 9, offset: 15068},
 																		val:        "]",
@@ -6376,7 +6375,7 @@ var g = &grammar{
 				run: (*parser).calloninExpression1,
 				expr: &seqExpr{
 					pos: position{line: 501, col: 5, offset: 11767},
-					exprs: []interface{}{
+					exprs: []any{
 						&labeledExpr{
 							pos:   position{line: 501, col: 5, offset: 11767},
 							label: "lv",
@@ -6392,7 +6391,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).calloninExpression8,
@@ -6400,7 +6399,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -6445,7 +6444,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -6488,7 +6487,7 @@ var g = &grammar{
 						},
 						&choiceExpr{
 							pos: position{line: 520, col: 5, offset: 12151},
-							alternatives: []interface{}{
+							alternatives: []any{
 								&litMatcher{
 									pos:        position{line: 520, col: 5, offset: 12151},
 									val:        "in",
@@ -6508,7 +6507,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).calloninExpression34,
@@ -6516,7 +6515,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -6561,7 +6560,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -6622,7 +6621,7 @@ var g = &grammar{
 				run: (*parser).callonnotInExpression1,
 				expr: &seqExpr{
 					pos: position{line: 511, col: 5, offset: 12000},
-					exprs: []interface{}{
+					exprs: []any{
 						&labeledExpr{
 							pos:   position{line: 511, col: 5, offset: 12000},
 							label: "lv",
@@ -6638,7 +6637,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonnotInExpression8,
@@ -6646,7 +6645,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -6691,7 +6690,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -6734,10 +6733,10 @@ var g = &grammar{
 						},
 						&choiceExpr{
 							pos: position{line: 529, col: 5, offset: 12299},
-							alternatives: []interface{}{
+							alternatives: []any{
 								&seqExpr{
 									pos: position{line: 529, col: 5, offset: 12299},
-									exprs: []interface{}{
+									exprs: []any{
 										&litMatcher{
 											pos:        position{line: 529, col: 5, offset: 12299},
 											val:        "not ",
@@ -6751,7 +6750,7 @@ var g = &grammar{
 												pos: position{line: 58, col: 7, offset: 1366},
 												expr: &choiceExpr{
 													pos: position{line: 58, col: 8, offset: 1367},
-													alternatives: []interface{}{
+													alternatives: []any{
 														&actionExpr{
 															pos: position{line: 43, col: 5, offset: 996},
 															run: (*parser).callonnotInExpression34,
@@ -6759,7 +6758,7 @@ var g = &grammar{
 																pos: position{line: 43, col: 5, offset: 996},
 																expr: &seqExpr{
 																	pos: position{line: 43, col: 6, offset: 997},
-																	exprs: []interface{}{
+																	exprs: []any{
 																		&zeroOrOneExpr{
 																			pos: position{line: 43, col: 6, offset: 997},
 																			expr: &actionExpr{
@@ -6804,7 +6803,7 @@ var g = &grammar{
 																		},
 																		&choiceExpr{
 																			pos: position{line: 43, col: 38, offset: 1029},
-																			alternatives: []interface{}{
+																			alternatives: []any{
 																				&litMatcher{
 																					pos:        position{line: 43, col: 38, offset: 1029},
 																					val:        "\n",
@@ -6866,7 +6865,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonnotInExpression59,
@@ -6874,7 +6873,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -6919,7 +6918,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -6977,7 +6976,7 @@ var g = &grammar{
 			pos:  position{line: 540, col: 1, offset: 12641},
 			expr: &choiceExpr{
 				pos: position{line: 541, col: 5, offset: 12654},
-				alternatives: []interface{}{
+				alternatives: []any{
 					&actionExpr{
 						pos: position{line: 234, col: 5, offset: 5280},
 						run: (*parser).callonrvalue2,
@@ -6986,7 +6985,7 @@ var g = &grammar{
 							label: "str",
 							expr: &choiceExpr{
 								pos: position{line: 234, col: 11, offset: 5286},
-								alternatives: []interface{}{
+								alternatives: []any{
 									&actionExpr{
 										pos: position{line: 234, col: 11, offset: 5286},
 										run: (*parser).callonrvalue5,
@@ -6998,7 +6997,7 @@ var g = &grammar{
 												run: (*parser).callonrvalue7,
 												expr: &seqExpr{
 													pos: position{line: 208, col: 7, offset: 4706},
-													exprs: []interface{}{
+													exprs: []any{
 														&litMatcher{
 															pos:        position{line: 208, col: 7, offset: 4706},
 															val:        "\"",
@@ -7009,7 +7008,7 @@ var g = &grammar{
 															pos: position{line: 208, col: 11, offset: 4710},
 															expr: &choiceExpr{
 																pos: position{line: 208, col: 13, offset: 4712},
-																alternatives: []interface{}{
+																alternatives: []any{
 																	&litMatcher{
 																		pos:        position{line: 208, col: 13, offset: 4712},
 																		val:        "\\\"",
@@ -7018,7 +7017,7 @@ var g = &grammar{
 																	},
 																	&seqExpr{
 																		pos: position{line: 208, col: 20, offset: 4719},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&notExpr{
 																				pos: position{line: 208, col: 20, offset: 4719},
 																				expr: &litMatcher{
@@ -7038,7 +7037,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 209, col: 9, offset: 4739},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 209, col: 9, offset: 4739},
 																	val:        "\"",
@@ -7067,7 +7066,7 @@ var g = &grammar{
 												run: (*parser).callonrvalue22,
 												expr: &seqExpr{
 													pos: position{line: 221, col: 7, offset: 5015},
-													exprs: []interface{}{
+													exprs: []any{
 														&litMatcher{
 															pos:        position{line: 221, col: 7, offset: 5015},
 															val:        "'",
@@ -7078,7 +7077,7 @@ var g = &grammar{
 															pos: position{line: 221, col: 11, offset: 5019},
 															expr: &choiceExpr{
 																pos: position{line: 221, col: 13, offset: 5021},
-																alternatives: []interface{}{
+																alternatives: []any{
 																	&litMatcher{
 																		pos:        position{line: 221, col: 13, offset: 5021},
 																		val:        "\\'",
@@ -7087,7 +7086,7 @@ var g = &grammar{
 																	},
 																	&seqExpr{
 																		pos: position{line: 221, col: 20, offset: 5028},
-																		exprs: []interface{}{
+																		exprs: []any{
 																			&notExpr{
 																				pos: position{line: 221, col: 20, offset: 5028},
 																				expr: &litMatcher{
@@ -7107,7 +7106,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 222, col: 9, offset: 5048},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 222, col: 9, offset: 5048},
 																	val:        "'",
@@ -7134,7 +7133,7 @@ var g = &grammar{
 						run: (*parser).callonrvalue35,
 						expr: &seqExpr{
 							pos: position{line: 261, col: 5, offset: 5861},
-							exprs: []interface{}{
+							exprs: []any{
 								&zeroOrOneExpr{
 									pos: position{line: 261, col: 5, offset: 5861},
 									expr: &litMatcher{
@@ -7158,7 +7157,7 @@ var g = &grammar{
 									pos: position{line: 261, col: 17, offset: 5873},
 									expr: &seqExpr{
 										pos: position{line: 261, col: 18, offset: 5874},
-										exprs: []interface{}{
+										exprs: []any{
 											&litMatcher{
 												pos:        position{line: 261, col: 18, offset: 5874},
 												val:        ".",
@@ -7194,7 +7193,7 @@ var g = &grammar{
 									run: (*parser).callonrvalue49,
 									expr: &seqExpr{
 										pos: position{line: 641, col: 5, offset: 15045},
-										exprs: []interface{}{
+										exprs: []any{
 											&litMatcher{
 												pos:        position{line: 641, col: 5, offset: 15045},
 												val:        "[",
@@ -7213,7 +7212,7 @@ var g = &grammar{
 											},
 											&choiceExpr{
 												pos: position{line: 642, col: 9, offset: 15068},
-												alternatives: []interface{}{
+												alternatives: []any{
 													&litMatcher{
 														pos:        position{line: 642, col: 9, offset: 15068},
 														val:        "]",
@@ -7241,7 +7240,7 @@ var g = &grammar{
 						run: (*parser).callonrvalue58,
 						expr: &seqExpr{
 							pos: position{line: 247, col: 7, offset: 5583},
-							exprs: []interface{}{
+							exprs: []any{
 								&litMatcher{
 									pos:        position{line: 247, col: 7, offset: 5583},
 									val:        "/",
@@ -7252,7 +7251,7 @@ var g = &grammar{
 									pos: position{line: 247, col: 11, offset: 5587},
 									expr: &choiceExpr{
 										pos: position{line: 247, col: 13, offset: 5589},
-										alternatives: []interface{}{
+										alternatives: []any{
 											&litMatcher{
 												pos:        position{line: 247, col: 13, offset: 5589},
 												val:        "\\/",
@@ -7261,7 +7260,7 @@ var g = &grammar{
 											},
 											&seqExpr{
 												pos: position{line: 247, col: 20, offset: 5596},
-												exprs: []interface{}{
+												exprs: []any{
 													&notExpr{
 														pos: position{line: 247, col: 20, offset: 5596},
 														expr: &litMatcher{
@@ -7281,7 +7280,7 @@ var g = &grammar{
 								},
 								&choiceExpr{
 									pos: position{line: 248, col: 9, offset: 5616},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&litMatcher{
 											pos:        position{line: 248, col: 9, offset: 5616},
 											val:        "/",
@@ -7312,7 +7311,7 @@ var g = &grammar{
 				run: (*parser).calloncompareExpression1,
 				expr: &seqExpr{
 					pos: position{line: 576, col: 5, offset: 13466},
-					exprs: []interface{}{
+					exprs: []any{
 						&labeledExpr{
 							pos:   position{line: 576, col: 5, offset: 13466},
 							label: "lv",
@@ -7328,7 +7327,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).calloncompareExpression8,
@@ -7336,7 +7335,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -7381,7 +7380,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -7430,7 +7429,7 @@ var g = &grammar{
 								run: (*parser).calloncompareExpression29,
 								expr: &choiceExpr{
 									pos: position{line: 586, col: 6, offset: 13725},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&litMatcher{
 											pos:        position{line: 586, col: 6, offset: 13725},
 											val:        "==",
@@ -7477,7 +7476,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).calloncompareExpression40,
@@ -7485,7 +7484,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -7530,7 +7529,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -7591,7 +7590,7 @@ var g = &grammar{
 				run: (*parser).callonregexpExpression1,
 				expr: &seqExpr{
 					pos: position{line: 598, col: 5, offset: 14059},
-					exprs: []interface{}{
+					exprs: []any{
 						&labeledExpr{
 							pos:   position{line: 598, col: 5, offset: 14059},
 							label: "lv",
@@ -7607,7 +7606,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonregexpExpression8,
@@ -7615,7 +7614,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -7660,7 +7659,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -7709,7 +7708,7 @@ var g = &grammar{
 								run: (*parser).callonregexpExpression29,
 								expr: &choiceExpr{
 									pos: position{line: 607, col: 6, offset: 14294},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&litMatcher{
 											pos:        position{line: 607, col: 6, offset: 14294},
 											val:        "=~",
@@ -7737,7 +7736,7 @@ var g = &grammar{
 								pos: position{line: 58, col: 7, offset: 1366},
 								expr: &choiceExpr{
 									pos: position{line: 58, col: 8, offset: 1367},
-									alternatives: []interface{}{
+									alternatives: []any{
 										&actionExpr{
 											pos: position{line: 43, col: 5, offset: 996},
 											run: (*parser).callonregexpExpression37,
@@ -7745,7 +7744,7 @@ var g = &grammar{
 												pos: position{line: 43, col: 5, offset: 996},
 												expr: &seqExpr{
 													pos: position{line: 43, col: 6, offset: 997},
-													exprs: []interface{}{
+													exprs: []any{
 														&zeroOrOneExpr{
 															pos: position{line: 43, col: 6, offset: 997},
 															expr: &actionExpr{
@@ -7790,7 +7789,7 @@ var g = &grammar{
 														},
 														&choiceExpr{
 															pos: position{line: 43, col: 38, offset: 1029},
-															alternatives: []interface{}{
+															alternatives: []any{
 																&litMatcher{
 																	pos:        position{line: 43, col: 38, offset: 1029},
 																	val:        "\n",
@@ -7836,7 +7835,7 @@ var g = &grammar{
 							label: "rv",
 							expr: &choiceExpr{
 								pos: position{line: 598, col: 44, offset: 14098},
-								alternatives: []interface{}{
+								alternatives: []any{
 									&actionExpr{
 										pos: position{line: 234, col: 5, offset: 5280},
 										run: (*parser).callonregexpExpression59,
@@ -7845,7 +7844,7 @@ var g = &grammar{
 											label: "str",
 											expr: &choiceExpr{
 												pos: position{line: 234, col: 11, offset: 5286},
-												alternatives: []interface{}{
+												alternatives: []any{
 													&actionExpr{
 														pos: position{line: 234, col: 11, offset: 5286},
 														run: (*parser).callonregexpExpression62,
@@ -7857,7 +7856,7 @@ var g = &grammar{
 																run: (*parser).callonregexpExpression64,
 																expr: &seqExpr{
 																	pos: position{line: 208, col: 7, offset: 4706},
-																	exprs: []interface{}{
+																	exprs: []any{
 																		&litMatcher{
 																			pos:        position{line: 208, col: 7, offset: 4706},
 																			val:        "\"",
@@ -7868,7 +7867,7 @@ var g = &grammar{
 																			pos: position{line: 208, col: 11, offset: 4710},
 																			expr: &choiceExpr{
 																				pos: position{line: 208, col: 13, offset: 4712},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 208, col: 13, offset: 4712},
 																						val:        "\\\"",
@@ -7877,7 +7876,7 @@ var g = &grammar{
 																					},
 																					&seqExpr{
 																						pos: position{line: 208, col: 20, offset: 4719},
-																						exprs: []interface{}{
+																						exprs: []any{
 																							&notExpr{
 																								pos: position{line: 208, col: 20, offset: 4719},
 																								expr: &litMatcher{
@@ -7897,7 +7896,7 @@ var g = &grammar{
 																		},
 																		&choiceExpr{
 																			pos: position{line: 209, col: 9, offset: 4739},
-																			alternatives: []interface{}{
+																			alternatives: []any{
 																				&litMatcher{
 																					pos:        position{line: 209, col: 9, offset: 4739},
 																					val:        "\"",
@@ -7926,7 +7925,7 @@ var g = &grammar{
 																run: (*parser).callonregexpExpression79,
 																expr: &seqExpr{
 																	pos: position{line: 221, col: 7, offset: 5015},
-																	exprs: []interface{}{
+																	exprs: []any{
 																		&litMatcher{
 																			pos:        position{line: 221, col: 7, offset: 5015},
 																			val:        "'",
@@ -7937,7 +7936,7 @@ var g = &grammar{
 																			pos: position{line: 221, col: 11, offset: 5019},
 																			expr: &choiceExpr{
 																				pos: position{line: 221, col: 13, offset: 5021},
-																				alternatives: []interface{}{
+																				alternatives: []any{
 																					&litMatcher{
 																						pos:        position{line: 221, col: 13, offset: 5021},
 																						val:        "\\'",
@@ -7946,7 +7945,7 @@ var g = &grammar{
 																					},
 																					&seqExpr{
 																						pos: position{line: 221, col: 20, offset: 5028},
-																						exprs: []interface{}{
+																						exprs: []any{
 																							&notExpr{
 																								pos: position{line: 221, col: 20, offset: 5028},
 																								expr: &litMatcher{
@@ -7966,7 +7965,7 @@ var g = &grammar{
 																		},
 																		&choiceExpr{
 																			pos: position{line: 222, col: 9, offset: 5048},
-																			alternatives: []interface{}{
+																			alternatives: []any{
 																				&litMatcher{
 																					pos:        position{line: 222, col: 9, offset: 5048},
 																					val:        "'",
@@ -7993,7 +7992,7 @@ var g = &grammar{
 										run: (*parser).callonregexpExpression92,
 										expr: &seqExpr{
 											pos: position{line: 247, col: 7, offset: 5583},
-											exprs: []interface{}{
+											exprs: []any{
 												&litMatcher{
 													pos:        position{line: 247, col: 7, offset: 5583},
 													val:        "/",
@@ -8004,7 +8003,7 @@ var g = &grammar{
 													pos: position{line: 247, col: 11, offset: 5587},
 													expr: &choiceExpr{
 														pos: position{line: 247, col: 13, offset: 5589},
-														alternatives: []interface{}{
+														alternatives: []any{
 															&litMatcher{
 																pos:        position{line: 247, col: 13, offset: 5589},
 																val:        "\\/",
@@ -8013,7 +8012,7 @@ var g = &grammar{
 															},
 															&seqExpr{
 																pos: position{line: 247, col: 20, offset: 5596},
-																exprs: []interface{}{
+																exprs: []any{
 																	&notExpr{
 																		pos: position{line: 247, col: 20, offset: 5596},
 																		expr: &litMatcher{
@@ -8033,7 +8032,7 @@ var g = &grammar{
 												},
 												&choiceExpr{
 													pos: position{line: 248, col: 9, offset: 5616},
-													alternatives: []interface{}{
+													alternatives: []any{
 														&litMatcher{
 															pos:        position{line: 248, col: 9, offset: 5616},
 															val:        "/",
@@ -8081,221 +8080,221 @@ func (p *parser) calloninit4() (bool, error) {
 	return p.cur.oninit4()
 }
 
-func (c *current) oninit7(conf interface{}) (interface{}, error) {
+func (c *current) oninit7(conf any) (any, error) {
 	return c.ret(conf)
 
 }
 
-func (p *parser) calloninit7() (interface{}, error) {
+func (p *parser) calloninit7() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninit7(stack["conf"])
 }
 
-func (c *current) oninit21() (interface{}, error) {
+func (c *current) oninit21() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloninit21() (interface{}, error) {
+func (p *parser) calloninit21() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninit21()
 }
 
-func (c *current) oninit17() (interface{}, error) {
+func (c *current) oninit17() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) calloninit17() (interface{}, error) {
+func (p *parser) calloninit17() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninit17()
 }
 
-func (c *current) oninit33() (interface{}, error) {
+func (c *current) oninit33() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloninit33() (interface{}, error) {
+func (p *parser) calloninit33() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninit33()
 }
 
-func (c *current) oninit13() (interface{}, error) {
+func (c *current) oninit13() (any, error) {
 	return ast.NewConfig(nil, nil, nil), nil
 
 }
 
-func (p *parser) calloninit13() (interface{}, error) {
+func (p *parser) calloninit13() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninit13()
 }
 
-func (c *current) oninit1(conf interface{}) (interface{}, error) {
+func (c *current) oninit1(conf any) (any, error) {
 	return c.retConfig(conf)
 
 }
 
-func (p *parser) calloninit1() (interface{}, error) {
+func (p *parser) calloninit1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninit1(stack["conf"])
 }
 
-func (c *current) onconfig10() (interface{}, error) {
+func (c *current) onconfig10() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonconfig10() (interface{}, error) {
+func (p *parser) callonconfig10() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onconfig10()
 }
 
-func (c *current) onconfig6() (interface{}, error) {
+func (c *current) onconfig6() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonconfig6() (interface{}, error) {
+func (p *parser) callonconfig6() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onconfig6()
 }
 
-func (c *current) onconfig22() (interface{}, error) {
+func (c *current) onconfig22() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonconfig22() (interface{}, error) {
+func (p *parser) callonconfig22() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onconfig22()
 }
 
-func (c *current) onconfig38() (interface{}, error) {
+func (c *current) onconfig38() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonconfig38() (interface{}, error) {
+func (p *parser) callonconfig38() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onconfig38()
 }
 
-func (c *current) onconfig34() (interface{}, error) {
+func (c *current) onconfig34() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonconfig34() (interface{}, error) {
+func (p *parser) callonconfig34() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onconfig34()
 }
 
-func (c *current) onconfig50() (interface{}, error) {
+func (c *current) onconfig50() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonconfig50() (interface{}, error) {
+func (p *parser) callonconfig50() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onconfig50()
 }
 
-func (c *current) onconfig29(psComment, ps interface{}) (interface{}, error) {
+func (c *current) onconfig29(psComment, ps any) (any, error) {
 	return c.configSection(ps, psComment)
 
 }
 
-func (p *parser) callonconfig29() (interface{}, error) {
+func (p *parser) callonconfig29() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onconfig29(stack["psComment"], stack["ps"])
 }
 
-func (c *current) onconfig62() (interface{}, error) {
+func (c *current) onconfig62() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonconfig62() (interface{}, error) {
+func (p *parser) callonconfig62() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onconfig62()
 }
 
-func (c *current) onconfig58() (interface{}, error) {
+func (c *current) onconfig58() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonconfig58() (interface{}, error) {
+func (p *parser) callonconfig58() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onconfig58()
 }
 
-func (c *current) onconfig74() (interface{}, error) {
+func (c *current) onconfig74() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonconfig74() (interface{}, error) {
+func (p *parser) callonconfig74() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onconfig74()
 }
 
-func (c *current) onconfig1(psComment, ps, pss, footerComment interface{}) (interface{}, error) {
+func (c *current) onconfig1(psComment, ps, pss, footerComment any) (any, error) {
 	return c.config(ps, pss, psComment, footerComment)
 
 }
 
-func (p *parser) callonconfig1() (interface{}, error) {
+func (p *parser) callonconfig1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onconfig1(stack["psComment"], stack["ps"], stack["pss"], stack["footerComment"])
 }
 
-func (c *current) onpluginSection5() (interface{}, error) {
+func (c *current) onpluginSection5() (any, error) {
 	return ast.Input, nil
 
 }
 
-func (p *parser) callonpluginSection5() (interface{}, error) {
+func (p *parser) callonpluginSection5() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onpluginSection5()
 }
 
-func (c *current) onpluginSection7() (interface{}, error) {
+func (c *current) onpluginSection7() (any, error) {
 	return ast.Filter, nil
 
 }
 
-func (p *parser) callonpluginSection7() (interface{}, error) {
+func (p *parser) callonpluginSection7() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onpluginSection7()
 }
 
-func (c *current) onpluginSection9() (interface{}, error) {
+func (c *current) onpluginSection9() (any, error) {
 	return ast.Output, nil
 
 }
 
-func (p *parser) callonpluginSection9() (interface{}, error) {
+func (p *parser) callonpluginSection9() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onpluginSection9()
@@ -8312,51 +8311,51 @@ func (p *parser) callonpluginSection11() (bool, error) {
 	return p.cur.onpluginSection11()
 }
 
-func (c *current) onpluginSection19() (interface{}, error) {
+func (c *current) onpluginSection19() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonpluginSection19() (interface{}, error) {
+func (p *parser) callonpluginSection19() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onpluginSection19()
 }
 
-func (c *current) onpluginSection15() (interface{}, error) {
+func (c *current) onpluginSection15() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonpluginSection15() (interface{}, error) {
+func (p *parser) callonpluginSection15() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onpluginSection15()
 }
 
-func (c *current) onpluginSection31() (interface{}, error) {
+func (c *current) onpluginSection31() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonpluginSection31() (interface{}, error) {
+func (p *parser) callonpluginSection31() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onpluginSection31()
 }
 
-func (c *current) onpluginSection12(pt interface{}) (interface{}, error) {
+func (c *current) onpluginSection12(pt any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonpluginSection12() (interface{}, error) {
+func (p *parser) callonpluginSection12() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onpluginSection12(stack["pt"])
 }
 
-func (c *current) onpluginSection34(pt interface{}) error {
+func (c *current) onpluginSection34(pt any) error {
 	return c.warnComment()
 
 }
@@ -8367,45 +8366,45 @@ func (p *parser) callonpluginSection34() error {
 	return p.cur.onpluginSection34(stack["pt"])
 }
 
-func (c *current) onpluginSection38(bop interface{}) (interface{}, error) {
+func (c *current) onpluginSection38(bop any) (any, error) {
 	return c.ret(bop)
 
 }
 
-func (p *parser) callonpluginSection38() (interface{}, error) {
+func (p *parser) callonpluginSection38() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onpluginSection38(stack["bop"])
 }
 
-func (c *current) onpluginSection48() (interface{}, error) {
+func (c *current) onpluginSection48() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonpluginSection48() (interface{}, error) {
+func (p *parser) callonpluginSection48() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onpluginSection48()
 }
 
-func (c *current) onpluginSection44() (interface{}, error) {
+func (c *current) onpluginSection44() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonpluginSection44() (interface{}, error) {
+func (p *parser) callonpluginSection44() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onpluginSection44()
 }
 
-func (c *current) onpluginSection60() (interface{}, error) {
+func (c *current) onpluginSection60() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonpluginSection60() (interface{}, error) {
+func (p *parser) callonpluginSection60() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onpluginSection60()
@@ -8422,56 +8421,56 @@ func (p *parser) callonpluginSection65() (bool, error) {
 	return p.cur.onpluginSection65()
 }
 
-func (c *current) onpluginSection1(pt, bops, footerComment interface{}) (interface{}, error) {
+func (c *current) onpluginSection1(pt, bops, footerComment any) (any, error) {
 	return c.pluginSection(pt, bops, footerComment)
 
 }
 
-func (p *parser) callonpluginSection1() (interface{}, error) {
+func (p *parser) callonpluginSection1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onpluginSection1(stack["pt"], stack["bops"], stack["footerComment"])
 }
 
-func (c *current) onplugin10() (interface{}, error) {
+func (c *current) onplugin10() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonplugin10() (interface{}, error) {
+func (p *parser) callonplugin10() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin10()
 }
 
-func (c *current) onplugin6() (interface{}, error) {
+func (c *current) onplugin6() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonplugin6() (interface{}, error) {
+func (p *parser) callonplugin6() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin6()
 }
 
-func (c *current) onplugin22() (interface{}, error) {
+func (c *current) onplugin22() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonplugin22() (interface{}, error) {
+func (p *parser) callonplugin22() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin22()
 }
 
-func (c *current) onplugin27() (interface{}, error) {
+func (c *current) onplugin27() (any, error) {
 	return c.string(ast.Bareword)
 
 }
 
-func (p *parser) callonplugin27() (interface{}, error) {
+func (p *parser) callonplugin27() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin27()
@@ -8488,23 +8487,23 @@ func (p *parser) callonplugin49() (bool, error) {
 	return p.cur.onplugin49()
 }
 
-func (c *current) onplugin37() (interface{}, error) {
+func (c *current) onplugin37() (any, error) {
 	return c.enclosedValue()
 
 }
 
-func (p *parser) callonplugin37() (interface{}, error) {
+func (p *parser) callonplugin37() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin37()
 }
 
-func (c *current) onplugin35(str interface{}) (interface{}, error) {
+func (c *current) onplugin35(str any) (any, error) {
 	return c.string(ast.DoubleQuoted)
 
 }
 
-func (p *parser) callonplugin35() (interface{}, error) {
+func (p *parser) callonplugin35() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin35(stack["str"])
@@ -8521,95 +8520,95 @@ func (p *parser) callonplugin64() (bool, error) {
 	return p.cur.onplugin64()
 }
 
-func (c *current) onplugin52() (interface{}, error) {
+func (c *current) onplugin52() (any, error) {
 	return c.enclosedValue()
 
 }
 
-func (p *parser) callonplugin52() (interface{}, error) {
+func (p *parser) callonplugin52() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin52()
 }
 
-func (c *current) onplugin50(str interface{}) (interface{}, error) {
+func (c *current) onplugin50(str any) (any, error) {
 	return c.string(ast.SingleQuoted)
 
 }
 
-func (p *parser) callonplugin50() (interface{}, error) {
+func (p *parser) callonplugin50() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin50(stack["str"])
 }
 
-func (c *current) onplugin32(str interface{}) (interface{}, error) {
+func (c *current) onplugin32(str any) (any, error) {
 	return c.ret(str)
 
 }
 
-func (p *parser) callonplugin32() (interface{}, error) {
+func (p *parser) callonplugin32() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin32(stack["str"])
 }
 
-func (c *current) onplugin30(value interface{}) (interface{}, error) {
+func (c *current) onplugin30(value any) (any, error) {
 	return c.ret(value)
 
 }
 
-func (p *parser) callonplugin30() (interface{}, error) {
+func (p *parser) callonplugin30() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin30(stack["value"])
 }
 
-func (c *current) onplugin72() (interface{}, error) {
+func (c *current) onplugin72() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonplugin72() (interface{}, error) {
+func (p *parser) callonplugin72() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin72()
 }
 
-func (c *current) onplugin68() (interface{}, error) {
+func (c *current) onplugin68() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonplugin68() (interface{}, error) {
+func (p *parser) callonplugin68() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin68()
 }
 
-func (c *current) onplugin84() (interface{}, error) {
+func (c *current) onplugin84() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonplugin84() (interface{}, error) {
+func (p *parser) callonplugin84() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin84()
 }
 
-func (c *current) onplugin65(comment, name interface{}) (interface{}, error) {
+func (c *current) onplugin65(comment, name any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonplugin65() (interface{}, error) {
+func (p *parser) callonplugin65() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin65(stack["comment"], stack["name"])
 }
 
-func (c *current) onplugin87(comment, name interface{}) error {
+func (c *current) onplugin87(comment, name any) error {
 	return c.warnComment()
 
 }
@@ -8620,133 +8619,133 @@ func (p *parser) callonplugin87() error {
 	return p.cur.onplugin87(stack["comment"], stack["name"])
 }
 
-func (c *current) onplugin100() (interface{}, error) {
+func (c *current) onplugin100() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonplugin100() (interface{}, error) {
+func (p *parser) callonplugin100() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin100()
 }
 
-func (c *current) onplugin96() (interface{}, error) {
+func (c *current) onplugin96() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonplugin96() (interface{}, error) {
+func (p *parser) callonplugin96() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin96()
 }
 
-func (c *current) onplugin112() (interface{}, error) {
+func (c *current) onplugin112() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonplugin112() (interface{}, error) {
+func (p *parser) callonplugin112() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin112()
 }
 
-func (c *current) onplugin121() (interface{}, error) {
+func (c *current) onplugin121() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonplugin121() (interface{}, error) {
+func (p *parser) callonplugin121() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin121()
 }
 
-func (c *current) onplugin131() (interface{}, error) {
+func (c *current) onplugin131() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonplugin131() (interface{}, error) {
+func (p *parser) callonplugin131() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin131()
 }
 
-func (c *current) onplugin127() (interface{}, error) {
+func (c *current) onplugin127() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonplugin127() (interface{}, error) {
+func (p *parser) callonplugin127() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin127()
 }
 
-func (c *current) onplugin143() (interface{}, error) {
+func (c *current) onplugin143() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonplugin143() (interface{}, error) {
+func (p *parser) callonplugin143() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin143()
 }
 
-func (c *current) onplugin119(comment, attribute interface{}) (interface{}, error) {
+func (c *current) onplugin119(comment, attribute any) (any, error) {
 	return c.attributeComment(attribute, comment, true)
 
 }
 
-func (p *parser) callonplugin119() (interface{}, error) {
+func (p *parser) callonplugin119() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin119(stack["comment"], stack["attribute"])
 }
 
-func (c *current) onplugin91(comment, attribute, attrs interface{}) (interface{}, error) {
+func (c *current) onplugin91(comment, attribute, attrs any) (any, error) {
 	return c.attributes(attribute, attrs, comment)
 
 }
 
-func (p *parser) callonplugin91() (interface{}, error) {
+func (p *parser) callonplugin91() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin91(stack["comment"], stack["attribute"], stack["attrs"])
 }
 
-func (c *current) onplugin155() (interface{}, error) {
+func (c *current) onplugin155() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonplugin155() (interface{}, error) {
+func (p *parser) callonplugin155() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin155()
 }
 
-func (c *current) onplugin151() (interface{}, error) {
+func (c *current) onplugin151() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonplugin151() (interface{}, error) {
+func (p *parser) callonplugin151() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin151()
 }
 
-func (c *current) onplugin167() (interface{}, error) {
+func (c *current) onplugin167() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonplugin167() (interface{}, error) {
+func (p *parser) callonplugin167() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin167()
@@ -8763,23 +8762,23 @@ func (p *parser) callonplugin172() (bool, error) {
 	return p.cur.onplugin172()
 }
 
-func (c *current) onplugin1(comment, name, attributes, footerComment interface{}) (interface{}, error) {
+func (c *current) onplugin1(comment, name, attributes, footerComment any) (any, error) {
 	return c.plugin(name, attributes, comment, footerComment)
 
 }
 
-func (p *parser) callonplugin1() (interface{}, error) {
+func (p *parser) callonplugin1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onplugin1(stack["comment"], stack["name"], stack["attributes"], stack["footerComment"])
 }
 
-func (c *current) onattribute5() (interface{}, error) {
+func (c *current) onattribute5() (any, error) {
 	return c.string(ast.Bareword)
 
 }
 
-func (p *parser) callonattribute5() (interface{}, error) {
+func (p *parser) callonattribute5() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute5()
@@ -8796,23 +8795,23 @@ func (p *parser) callonattribute27() (bool, error) {
 	return p.cur.onattribute27()
 }
 
-func (c *current) onattribute15() (interface{}, error) {
+func (c *current) onattribute15() (any, error) {
 	return c.enclosedValue()
 
 }
 
-func (p *parser) callonattribute15() (interface{}, error) {
+func (p *parser) callonattribute15() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute15()
 }
 
-func (c *current) onattribute13(str interface{}) (interface{}, error) {
+func (c *current) onattribute13(str any) (any, error) {
 	return c.string(ast.DoubleQuoted)
 
 }
 
-func (p *parser) callonattribute13() (interface{}, error) {
+func (p *parser) callonattribute13() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute13(stack["str"])
@@ -8829,95 +8828,95 @@ func (p *parser) callonattribute42() (bool, error) {
 	return p.cur.onattribute42()
 }
 
-func (c *current) onattribute30() (interface{}, error) {
+func (c *current) onattribute30() (any, error) {
 	return c.enclosedValue()
 
 }
 
-func (p *parser) callonattribute30() (interface{}, error) {
+func (p *parser) callonattribute30() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute30()
 }
 
-func (c *current) onattribute28(str interface{}) (interface{}, error) {
+func (c *current) onattribute28(str any) (any, error) {
 	return c.string(ast.SingleQuoted)
 
 }
 
-func (p *parser) callonattribute28() (interface{}, error) {
+func (p *parser) callonattribute28() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute28(stack["str"])
 }
 
-func (c *current) onattribute10(str interface{}) (interface{}, error) {
+func (c *current) onattribute10(str any) (any, error) {
 	return c.ret(str)
 
 }
 
-func (p *parser) callonattribute10() (interface{}, error) {
+func (p *parser) callonattribute10() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute10(stack["str"])
 }
 
-func (c *current) onattribute8(value interface{}) (interface{}, error) {
+func (c *current) onattribute8(value any) (any, error) {
 	return c.ret(value)
 
 }
 
-func (p *parser) callonattribute8() (interface{}, error) {
+func (p *parser) callonattribute8() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute8(stack["value"])
 }
 
-func (c *current) onattribute50() (interface{}, error) {
+func (c *current) onattribute50() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonattribute50() (interface{}, error) {
+func (p *parser) callonattribute50() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute50()
 }
 
-func (c *current) onattribute46() (interface{}, error) {
+func (c *current) onattribute46() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonattribute46() (interface{}, error) {
+func (p *parser) callonattribute46() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute46()
 }
 
-func (c *current) onattribute62() (interface{}, error) {
+func (c *current) onattribute62() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonattribute62() (interface{}, error) {
+func (p *parser) callonattribute62() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute62()
 }
 
-func (c *current) onattribute43(name interface{}) (interface{}, error) {
+func (c *current) onattribute43(name any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonattribute43() (interface{}, error) {
+func (p *parser) callonattribute43() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute43(stack["name"])
 }
 
-func (c *current) onattribute65(name interface{}) error {
+func (c *current) onattribute65(name any) error {
 	return c.warnComment()
 
 }
@@ -8928,51 +8927,51 @@ func (p *parser) callonattribute65() error {
 	return p.cur.onattribute65(stack["name"])
 }
 
-func (c *current) onattribute74() (interface{}, error) {
+func (c *current) onattribute74() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonattribute74() (interface{}, error) {
+func (p *parser) callonattribute74() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute74()
 }
 
-func (c *current) onattribute70() (interface{}, error) {
+func (c *current) onattribute70() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonattribute70() (interface{}, error) {
+func (p *parser) callonattribute70() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute70()
 }
 
-func (c *current) onattribute86() (interface{}, error) {
+func (c *current) onattribute86() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonattribute86() (interface{}, error) {
+func (p *parser) callonattribute86() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute86()
 }
 
-func (c *current) onattribute67(name interface{}) (interface{}, error) {
+func (c *current) onattribute67(name any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonattribute67() (interface{}, error) {
+func (p *parser) callonattribute67() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute67(stack["name"])
 }
 
-func (c *current) onattribute89(name interface{}) error {
+func (c *current) onattribute89(name any) error {
 	return c.warnComment()
 
 }
@@ -8983,23 +8982,23 @@ func (p *parser) callonattribute89() error {
 	return p.cur.onattribute89(stack["name"])
 }
 
-func (c *current) onattribute1(name, value interface{}) (interface{}, error) {
+func (c *current) onattribute1(name, value any) (any, error) {
 	return c.attribute(name, value)
 
 }
 
-func (p *parser) callonattribute1() (interface{}, error) {
+func (p *parser) callonattribute1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onattribute1(stack["name"], stack["value"])
 }
 
-func (c *current) onvalue3() (interface{}, error) {
+func (c *current) onvalue3() (any, error) {
 	return c.string(ast.Bareword)
 
 }
 
-func (p *parser) callonvalue3() (interface{}, error) {
+func (p *parser) callonvalue3() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onvalue3()
@@ -9016,23 +9015,23 @@ func (p *parser) callonvalue25() (bool, error) {
 	return p.cur.onvalue25()
 }
 
-func (c *current) onvalue13() (interface{}, error) {
+func (c *current) onvalue13() (any, error) {
 	return c.enclosedValue()
 
 }
 
-func (p *parser) callonvalue13() (interface{}, error) {
+func (p *parser) callonvalue13() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onvalue13()
 }
 
-func (c *current) onvalue11(str interface{}) (interface{}, error) {
+func (c *current) onvalue11(str any) (any, error) {
 	return c.string(ast.DoubleQuoted)
 
 }
 
-func (p *parser) callonvalue11() (interface{}, error) {
+func (p *parser) callonvalue11() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onvalue11(stack["str"])
@@ -9049,45 +9048,45 @@ func (p *parser) callonvalue40() (bool, error) {
 	return p.cur.onvalue40()
 }
 
-func (c *current) onvalue28() (interface{}, error) {
+func (c *current) onvalue28() (any, error) {
 	return c.enclosedValue()
 
 }
 
-func (p *parser) callonvalue28() (interface{}, error) {
+func (p *parser) callonvalue28() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onvalue28()
 }
 
-func (c *current) onvalue26(str interface{}) (interface{}, error) {
+func (c *current) onvalue26(str any) (any, error) {
 	return c.string(ast.SingleQuoted)
 
 }
 
-func (p *parser) callonvalue26() (interface{}, error) {
+func (p *parser) callonvalue26() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onvalue26(stack["str"])
 }
 
-func (c *current) onvalue8(str interface{}) (interface{}, error) {
+func (c *current) onvalue8(str any) (any, error) {
 	return c.ret(str)
 
 }
 
-func (p *parser) callonvalue8() (interface{}, error) {
+func (p *parser) callonvalue8() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onvalue8(stack["str"])
 }
 
-func (c *current) onvalue41() (interface{}, error) {
+func (c *current) onvalue41() (any, error) {
 	return c.number()
 
 }
 
-func (p *parser) callonvalue41() (interface{}, error) {
+func (p *parser) callonvalue41() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onvalue41()
@@ -9104,78 +9103,78 @@ func (p *parser) callonvalue54() (bool, error) {
 	return p.cur.onvalue54()
 }
 
-func (c *current) onarray15() (interface{}, error) {
+func (c *current) onarray15() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonarray15() (interface{}, error) {
+func (p *parser) callonarray15() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray15()
 }
 
-func (c *current) onarray11() (interface{}, error) {
+func (c *current) onarray11() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonarray11() (interface{}, error) {
+func (p *parser) callonarray11() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray11()
 }
 
-func (c *current) onarray27() (interface{}, error) {
+func (c *current) onarray27() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonarray27() (interface{}, error) {
+func (p *parser) callonarray27() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray27()
 }
 
-func (c *current) onarray43() (interface{}, error) {
+func (c *current) onarray43() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonarray43() (interface{}, error) {
+func (p *parser) callonarray43() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray43()
 }
 
-func (c *current) onarray39() (interface{}, error) {
+func (c *current) onarray39() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonarray39() (interface{}, error) {
+func (p *parser) callonarray39() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray39()
 }
 
-func (c *current) onarray55() (interface{}, error) {
+func (c *current) onarray55() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonarray55() (interface{}, error) {
+func (p *parser) callonarray55() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray55()
 }
 
-func (c *current) onarray36() (interface{}, error) {
+func (c *current) onarray36() (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonarray36() (interface{}, error) {
+func (p *parser) callonarray36() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray36()
@@ -9192,89 +9191,89 @@ func (p *parser) callonarray58() error {
 	return p.cur.onarray58()
 }
 
-func (c *current) onarray67() (interface{}, error) {
+func (c *current) onarray67() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonarray67() (interface{}, error) {
+func (p *parser) callonarray67() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray67()
 }
 
-func (c *current) onarray63() (interface{}, error) {
+func (c *current) onarray63() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonarray63() (interface{}, error) {
+func (p *parser) callonarray63() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray63()
 }
 
-func (c *current) onarray79() (interface{}, error) {
+func (c *current) onarray79() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonarray79() (interface{}, error) {
+func (p *parser) callonarray79() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray79()
 }
 
-func (c *current) onarray34(comment, value interface{}) (interface{}, error) {
+func (c *current) onarray34(comment, value any) (any, error) {
 	return c.attributeComment(value, comment, true)
 
 }
 
-func (p *parser) callonarray34() (interface{}, error) {
+func (p *parser) callonarray34() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray34(stack["comment"], stack["value"])
 }
 
-func (c *current) onarray6(comment, value, values interface{}) (interface{}, error) {
+func (c *current) onarray6(comment, value, values any) (any, error) {
 	return c.attributes(value, values, comment)
 
 }
 
-func (p *parser) callonarray6() (interface{}, error) {
+func (p *parser) callonarray6() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray6(stack["comment"], stack["value"], stack["values"])
 }
 
-func (c *current) onarray91() (interface{}, error) {
+func (c *current) onarray91() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonarray91() (interface{}, error) {
+func (p *parser) callonarray91() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray91()
 }
 
-func (c *current) onarray87() (interface{}, error) {
+func (c *current) onarray87() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonarray87() (interface{}, error) {
+func (p *parser) callonarray87() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray87()
 }
 
-func (c *current) onarray103() (interface{}, error) {
+func (c *current) onarray103() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonarray103() (interface{}, error) {
+func (p *parser) callonarray103() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray103()
@@ -9291,45 +9290,45 @@ func (p *parser) callonarray108() (bool, error) {
 	return p.cur.onarray108()
 }
 
-func (c *current) onarray1(values, footerComment interface{}) (interface{}, error) {
+func (c *current) onarray1(values, footerComment any) (any, error) {
 	return c.array(values, footerComment)
 
 }
 
-func (p *parser) callonarray1() (interface{}, error) {
+func (p *parser) callonarray1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onarray1(stack["values"], stack["footerComment"])
 }
 
-func (c *current) onhash14() (interface{}, error) {
+func (c *current) onhash14() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonhash14() (interface{}, error) {
+func (p *parser) callonhash14() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhash14()
 }
 
-func (c *current) onhash10() (interface{}, error) {
+func (c *current) onhash10() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonhash10() (interface{}, error) {
+func (p *parser) callonhash10() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhash10()
 }
 
-func (c *current) onhash26() (interface{}, error) {
+func (c *current) onhash26() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonhash26() (interface{}, error) {
+func (p *parser) callonhash26() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhash26()
@@ -9346,100 +9345,100 @@ func (p *parser) callonhash31() (bool, error) {
 	return p.cur.onhash31()
 }
 
-func (c *current) onhash1(entries, footerComment interface{}) (interface{}, error) {
+func (c *current) onhash1(entries, footerComment any) (any, error) {
 	return c.hash(entries, footerComment)
 
 }
 
-func (p *parser) callonhash1() (interface{}, error) {
+func (p *parser) callonhash1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhash1(stack["entries"], stack["footerComment"])
 }
 
-func (c *current) onhashentries9() (interface{}, error) {
+func (c *current) onhashentries9() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonhashentries9() (interface{}, error) {
+func (p *parser) callonhashentries9() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentries9()
 }
 
-func (c *current) onhashentries7(hashentry interface{}) (interface{}, error) {
+func (c *current) onhashentries7(hashentry any) (any, error) {
 	return c.ret(hashentry)
 
 }
 
-func (p *parser) callonhashentries7() (interface{}, error) {
+func (p *parser) callonhashentries7() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentries7(stack["hashentry"])
 }
 
-func (c *current) onhashentries1(hashentry, hashentries1 interface{}) (interface{}, error) {
+func (c *current) onhashentries1(hashentry, hashentries1 any) (any, error) {
 	return c.hashentries(hashentry, hashentries1)
 
 }
 
-func (p *parser) callonhashentries1() (interface{}, error) {
+func (p *parser) callonhashentries1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentries1(stack["hashentry"], stack["hashentries1"])
 }
 
-func (c *current) onhashentry10() (interface{}, error) {
+func (c *current) onhashentry10() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonhashentry10() (interface{}, error) {
+func (p *parser) callonhashentry10() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry10()
 }
 
-func (c *current) onhashentry6() (interface{}, error) {
+func (c *current) onhashentry6() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonhashentry6() (interface{}, error) {
+func (p *parser) callonhashentry6() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry6()
 }
 
-func (c *current) onhashentry22() (interface{}, error) {
+func (c *current) onhashentry22() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonhashentry22() (interface{}, error) {
+func (p *parser) callonhashentry22() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry22()
 }
 
-func (c *current) onhashentry27() (interface{}, error) {
+func (c *current) onhashentry27() (any, error) {
 	return c.number()
 
 }
 
-func (p *parser) callonhashentry27() (interface{}, error) {
+func (p *parser) callonhashentry27() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry27()
 }
 
-func (c *current) onhashentry38() (interface{}, error) {
+func (c *current) onhashentry38() (any, error) {
 	return c.string(ast.Bareword)
 
 }
 
-func (p *parser) callonhashentry38() (interface{}, error) {
+func (p *parser) callonhashentry38() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry38()
@@ -9456,23 +9455,23 @@ func (p *parser) callonhashentry60() (bool, error) {
 	return p.cur.onhashentry60()
 }
 
-func (c *current) onhashentry48() (interface{}, error) {
+func (c *current) onhashentry48() (any, error) {
 	return c.enclosedValue()
 
 }
 
-func (p *parser) callonhashentry48() (interface{}, error) {
+func (p *parser) callonhashentry48() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry48()
 }
 
-func (c *current) onhashentry46(str interface{}) (interface{}, error) {
+func (c *current) onhashentry46(str any) (any, error) {
 	return c.string(ast.DoubleQuoted)
 
 }
 
-func (p *parser) callonhashentry46() (interface{}, error) {
+func (p *parser) callonhashentry46() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry46(stack["str"])
@@ -9489,84 +9488,84 @@ func (p *parser) callonhashentry75() (bool, error) {
 	return p.cur.onhashentry75()
 }
 
-func (c *current) onhashentry63() (interface{}, error) {
+func (c *current) onhashentry63() (any, error) {
 	return c.enclosedValue()
 
 }
 
-func (p *parser) callonhashentry63() (interface{}, error) {
+func (p *parser) callonhashentry63() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry63()
 }
 
-func (c *current) onhashentry61(str interface{}) (interface{}, error) {
+func (c *current) onhashentry61(str any) (any, error) {
 	return c.string(ast.SingleQuoted)
 
 }
 
-func (p *parser) callonhashentry61() (interface{}, error) {
+func (p *parser) callonhashentry61() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry61(stack["str"])
 }
 
-func (c *current) onhashentry43(str interface{}) (interface{}, error) {
+func (c *current) onhashentry43(str any) (any, error) {
 	return c.ret(str)
 
 }
 
-func (p *parser) callonhashentry43() (interface{}, error) {
+func (p *parser) callonhashentry43() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry43(stack["str"])
 }
 
-func (c *current) onhashentry83() (interface{}, error) {
+func (c *current) onhashentry83() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonhashentry83() (interface{}, error) {
+func (p *parser) callonhashentry83() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry83()
 }
 
-func (c *current) onhashentry79() (interface{}, error) {
+func (c *current) onhashentry79() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonhashentry79() (interface{}, error) {
+func (p *parser) callonhashentry79() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry79()
 }
 
-func (c *current) onhashentry95() (interface{}, error) {
+func (c *current) onhashentry95() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonhashentry95() (interface{}, error) {
+func (p *parser) callonhashentry95() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry95()
 }
 
-func (c *current) onhashentry76(comment, name interface{}) (interface{}, error) {
+func (c *current) onhashentry76(comment, name any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonhashentry76() (interface{}, error) {
+func (p *parser) callonhashentry76() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry76(stack["comment"], stack["name"])
 }
 
-func (c *current) onhashentry98(comment, name interface{}) error {
+func (c *current) onhashentry98(comment, name any) error {
 	return c.warnComment()
 
 }
@@ -9577,51 +9576,51 @@ func (p *parser) callonhashentry98() error {
 	return p.cur.onhashentry98(stack["comment"], stack["name"])
 }
 
-func (c *current) onhashentry107() (interface{}, error) {
+func (c *current) onhashentry107() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonhashentry107() (interface{}, error) {
+func (p *parser) callonhashentry107() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry107()
 }
 
-func (c *current) onhashentry103() (interface{}, error) {
+func (c *current) onhashentry103() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonhashentry103() (interface{}, error) {
+func (p *parser) callonhashentry103() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry103()
 }
 
-func (c *current) onhashentry119() (interface{}, error) {
+func (c *current) onhashentry119() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonhashentry119() (interface{}, error) {
+func (p *parser) callonhashentry119() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry119()
 }
 
-func (c *current) onhashentry100(comment, name interface{}) (interface{}, error) {
+func (c *current) onhashentry100(comment, name any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonhashentry100() (interface{}, error) {
+func (p *parser) callonhashentry100() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry100(stack["comment"], stack["name"])
 }
 
-func (c *current) onhashentry122(comment, name interface{}) error {
+func (c *current) onhashentry122(comment, name any) error {
 	return c.warnComment()
 
 }
@@ -9632,188 +9631,188 @@ func (p *parser) callonhashentry122() error {
 	return p.cur.onhashentry122(stack["comment"], stack["name"])
 }
 
-func (c *current) onhashentry1(comment, name, value interface{}) (interface{}, error) {
+func (c *current) onhashentry1(comment, name, value any) (any, error) {
 	return c.hashentry(name, value, comment)
 
 }
 
-func (p *parser) callonhashentry1() (interface{}, error) {
+func (p *parser) callonhashentry1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onhashentry1(stack["comment"], stack["name"], stack["value"])
 }
 
-func (c *current) onbranch10() (interface{}, error) {
+func (c *current) onbranch10() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonbranch10() (interface{}, error) {
+func (p *parser) callonbranch10() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onbranch10()
 }
 
-func (c *current) onbranch6() (interface{}, error) {
+func (c *current) onbranch6() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonbranch6() (interface{}, error) {
+func (p *parser) callonbranch6() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onbranch6()
 }
 
-func (c *current) onbranch22() (interface{}, error) {
+func (c *current) onbranch22() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonbranch22() (interface{}, error) {
+func (p *parser) callonbranch22() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onbranch22()
 }
 
-func (c *current) onbranch38() (interface{}, error) {
+func (c *current) onbranch38() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonbranch38() (interface{}, error) {
+func (p *parser) callonbranch38() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onbranch38()
 }
 
-func (c *current) onbranch34() (interface{}, error) {
+func (c *current) onbranch34() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonbranch34() (interface{}, error) {
+func (p *parser) callonbranch34() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onbranch34()
 }
 
-func (c *current) onbranch50() (interface{}, error) {
+func (c *current) onbranch50() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonbranch50() (interface{}, error) {
+func (p *parser) callonbranch50() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onbranch50()
 }
 
-func (c *current) onbranch29(eibComment, eib interface{}) (interface{}, error) {
+func (c *current) onbranch29(eibComment, eib any) (any, error) {
 	return c.elseIfComment(eib, eibComment)
 
 }
 
-func (p *parser) callonbranch29() (interface{}, error) {
+func (p *parser) callonbranch29() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onbranch29(stack["eibComment"], stack["eib"])
 }
 
-func (c *current) onbranch66() (interface{}, error) {
+func (c *current) onbranch66() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonbranch66() (interface{}, error) {
+func (p *parser) callonbranch66() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onbranch66()
 }
 
-func (c *current) onbranch62() (interface{}, error) {
+func (c *current) onbranch62() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonbranch62() (interface{}, error) {
+func (p *parser) callonbranch62() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onbranch62()
 }
 
-func (c *current) onbranch78() (interface{}, error) {
+func (c *current) onbranch78() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonbranch78() (interface{}, error) {
+func (p *parser) callonbranch78() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onbranch78()
 }
 
-func (c *current) onbranch57(ebComment, eb interface{}) (interface{}, error) {
+func (c *current) onbranch57(ebComment, eb any) (any, error) {
 	return c.elseComment(eb, ebComment)
 
 }
 
-func (p *parser) callonbranch57() (interface{}, error) {
+func (p *parser) callonbranch57() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onbranch57(stack["ebComment"], stack["eb"])
 }
 
-func (c *current) onbranch1(ifComment, ifBlock, elseIfBlocks, elseBlock interface{}) (interface{}, error) {
+func (c *current) onbranch1(ifComment, ifBlock, elseIfBlocks, elseBlock any) (any, error) {
 	return c.branch(ifBlock, elseIfBlocks, elseBlock, ifComment)
 
 }
 
-func (p *parser) callonbranch1() (interface{}, error) {
+func (p *parser) callonbranch1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onbranch1(stack["ifComment"], stack["ifBlock"], stack["elseIfBlocks"], stack["elseBlock"])
 }
 
-func (c *current) onifCond11() (interface{}, error) {
+func (c *current) onifCond11() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonifCond11() (interface{}, error) {
+func (p *parser) callonifCond11() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond11()
 }
 
-func (c *current) onifCond7() (interface{}, error) {
+func (c *current) onifCond7() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonifCond7() (interface{}, error) {
+func (p *parser) callonifCond7() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond7()
 }
 
-func (c *current) onifCond23() (interface{}, error) {
+func (c *current) onifCond23() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonifCond23() (interface{}, error) {
+func (p *parser) callonifCond23() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond23()
 }
 
-func (c *current) onifCond4() (interface{}, error) {
+func (c *current) onifCond4() (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonifCond4() (interface{}, error) {
+func (p *parser) callonifCond4() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond4()
@@ -9830,51 +9829,51 @@ func (p *parser) callonifCond26() error {
 	return p.cur.onifCond26()
 }
 
-func (c *current) onifCond36() (interface{}, error) {
+func (c *current) onifCond36() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonifCond36() (interface{}, error) {
+func (p *parser) callonifCond36() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond36()
 }
 
-func (c *current) onifCond32() (interface{}, error) {
+func (c *current) onifCond32() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonifCond32() (interface{}, error) {
+func (p *parser) callonifCond32() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond32()
 }
 
-func (c *current) onifCond48() (interface{}, error) {
+func (c *current) onifCond48() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonifCond48() (interface{}, error) {
+func (p *parser) callonifCond48() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond48()
 }
 
-func (c *current) onifCond29(cond interface{}) (interface{}, error) {
+func (c *current) onifCond29(cond any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonifCond29() (interface{}, error) {
+func (p *parser) callonifCond29() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond29(stack["cond"])
 }
 
-func (c *current) onifCond51(cond interface{}) error {
+func (c *current) onifCond51(cond any) error {
 	return c.warnComment()
 
 }
@@ -9885,78 +9884,78 @@ func (p *parser) callonifCond51() error {
 	return p.cur.onifCond51(stack["cond"])
 }
 
-func (c *current) onifCond64() (interface{}, error) {
+func (c *current) onifCond64() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonifCond64() (interface{}, error) {
+func (p *parser) callonifCond64() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond64()
 }
 
-func (c *current) onifCond60() (interface{}, error) {
+func (c *current) onifCond60() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonifCond60() (interface{}, error) {
+func (p *parser) callonifCond60() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond60()
 }
 
-func (c *current) onifCond76() (interface{}, error) {
+func (c *current) onifCond76() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonifCond76() (interface{}, error) {
+func (p *parser) callonifCond76() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond76()
 }
 
-func (c *current) onifCond55(comment, bop interface{}) (interface{}, error) {
+func (c *current) onifCond55(comment, bop any) (any, error) {
 	return c.branchOrPluginComment(bop, comment)
 
 }
 
-func (p *parser) callonifCond55() (interface{}, error) {
+func (p *parser) callonifCond55() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond55(stack["comment"], stack["bop"])
 }
 
-func (c *current) onifCond88() (interface{}, error) {
+func (c *current) onifCond88() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonifCond88() (interface{}, error) {
+func (p *parser) callonifCond88() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond88()
 }
 
-func (c *current) onifCond84() (interface{}, error) {
+func (c *current) onifCond84() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonifCond84() (interface{}, error) {
+func (p *parser) callonifCond84() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond84()
 }
 
-func (c *current) onifCond100() (interface{}, error) {
+func (c *current) onifCond100() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonifCond100() (interface{}, error) {
+func (p *parser) callonifCond100() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond100()
@@ -9973,56 +9972,56 @@ func (p *parser) callonifCond105() (bool, error) {
 	return p.cur.onifCond105()
 }
 
-func (c *current) onifCond1(cond, bops, footerComment interface{}) (interface{}, error) {
+func (c *current) onifCond1(cond, bops, footerComment any) (any, error) {
 	return c.ifBlock(cond, bops, footerComment)
 
 }
 
-func (p *parser) callonifCond1() (interface{}, error) {
+func (p *parser) callonifCond1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onifCond1(stack["cond"], stack["bops"], stack["footerComment"])
 }
 
-func (c *current) onelseIf11() (interface{}, error) {
+func (c *current) onelseIf11() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseIf11() (interface{}, error) {
+func (p *parser) callonelseIf11() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf11()
 }
 
-func (c *current) onelseIf7() (interface{}, error) {
+func (c *current) onelseIf7() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonelseIf7() (interface{}, error) {
+func (p *parser) callonelseIf7() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf7()
 }
 
-func (c *current) onelseIf23() (interface{}, error) {
+func (c *current) onelseIf23() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseIf23() (interface{}, error) {
+func (p *parser) callonelseIf23() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf23()
 }
 
-func (c *current) onelseIf4() (interface{}, error) {
+func (c *current) onelseIf4() (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonelseIf4() (interface{}, error) {
+func (p *parser) callonelseIf4() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf4()
@@ -10039,45 +10038,45 @@ func (p *parser) callonelseIf26() error {
 	return p.cur.onelseIf26()
 }
 
-func (c *current) onelseIf35() (interface{}, error) {
+func (c *current) onelseIf35() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseIf35() (interface{}, error) {
+func (p *parser) callonelseIf35() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf35()
 }
 
-func (c *current) onelseIf31() (interface{}, error) {
+func (c *current) onelseIf31() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonelseIf31() (interface{}, error) {
+func (p *parser) callonelseIf31() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf31()
 }
 
-func (c *current) onelseIf47() (interface{}, error) {
+func (c *current) onelseIf47() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseIf47() (interface{}, error) {
+func (p *parser) callonelseIf47() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf47()
 }
 
-func (c *current) onelseIf28() (interface{}, error) {
+func (c *current) onelseIf28() (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonelseIf28() (interface{}, error) {
+func (p *parser) callonelseIf28() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf28()
@@ -10094,51 +10093,51 @@ func (p *parser) callonelseIf50() error {
 	return p.cur.onelseIf50()
 }
 
-func (c *current) onelseIf60() (interface{}, error) {
+func (c *current) onelseIf60() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseIf60() (interface{}, error) {
+func (p *parser) callonelseIf60() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf60()
 }
 
-func (c *current) onelseIf56() (interface{}, error) {
+func (c *current) onelseIf56() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonelseIf56() (interface{}, error) {
+func (p *parser) callonelseIf56() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf56()
 }
 
-func (c *current) onelseIf72() (interface{}, error) {
+func (c *current) onelseIf72() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseIf72() (interface{}, error) {
+func (p *parser) callonelseIf72() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf72()
 }
 
-func (c *current) onelseIf53(cond interface{}) (interface{}, error) {
+func (c *current) onelseIf53(cond any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonelseIf53() (interface{}, error) {
+func (p *parser) callonelseIf53() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf53(stack["cond"])
 }
 
-func (c *current) onelseIf75(cond interface{}) error {
+func (c *current) onelseIf75(cond any) error {
 	return c.warnComment()
 
 }
@@ -10149,78 +10148,78 @@ func (p *parser) callonelseIf75() error {
 	return p.cur.onelseIf75(stack["cond"])
 }
 
-func (c *current) onelseIf88() (interface{}, error) {
+func (c *current) onelseIf88() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseIf88() (interface{}, error) {
+func (p *parser) callonelseIf88() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf88()
 }
 
-func (c *current) onelseIf84() (interface{}, error) {
+func (c *current) onelseIf84() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonelseIf84() (interface{}, error) {
+func (p *parser) callonelseIf84() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf84()
 }
 
-func (c *current) onelseIf100() (interface{}, error) {
+func (c *current) onelseIf100() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseIf100() (interface{}, error) {
+func (p *parser) callonelseIf100() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf100()
 }
 
-func (c *current) onelseIf79(comment, bop interface{}) (interface{}, error) {
+func (c *current) onelseIf79(comment, bop any) (any, error) {
 	return c.branchOrPluginComment(bop, comment)
 
 }
 
-func (p *parser) callonelseIf79() (interface{}, error) {
+func (p *parser) callonelseIf79() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf79(stack["comment"], stack["bop"])
 }
 
-func (c *current) onelseIf112() (interface{}, error) {
+func (c *current) onelseIf112() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseIf112() (interface{}, error) {
+func (p *parser) callonelseIf112() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf112()
 }
 
-func (c *current) onelseIf108() (interface{}, error) {
+func (c *current) onelseIf108() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonelseIf108() (interface{}, error) {
+func (p *parser) callonelseIf108() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf108()
 }
 
-func (c *current) onelseIf124() (interface{}, error) {
+func (c *current) onelseIf124() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseIf124() (interface{}, error) {
+func (p *parser) callonelseIf124() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf124()
@@ -10237,56 +10236,56 @@ func (p *parser) callonelseIf129() (bool, error) {
 	return p.cur.onelseIf129()
 }
 
-func (c *current) onelseIf1(cond, bops, footerComment interface{}) (interface{}, error) {
+func (c *current) onelseIf1(cond, bops, footerComment any) (any, error) {
 	return c.elseIfBlock(cond, bops, footerComment)
 
 }
 
-func (p *parser) callonelseIf1() (interface{}, error) {
+func (p *parser) callonelseIf1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseIf1(stack["cond"], stack["bops"], stack["footerComment"])
 }
 
-func (c *current) onelseCond11() (interface{}, error) {
+func (c *current) onelseCond11() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseCond11() (interface{}, error) {
+func (p *parser) callonelseCond11() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseCond11()
 }
 
-func (c *current) onelseCond7() (interface{}, error) {
+func (c *current) onelseCond7() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonelseCond7() (interface{}, error) {
+func (p *parser) callonelseCond7() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseCond7()
 }
 
-func (c *current) onelseCond23() (interface{}, error) {
+func (c *current) onelseCond23() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseCond23() (interface{}, error) {
+func (p *parser) callonelseCond23() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseCond23()
 }
 
-func (c *current) onelseCond4() (interface{}, error) {
+func (c *current) onelseCond4() (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonelseCond4() (interface{}, error) {
+func (p *parser) callonelseCond4() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseCond4()
@@ -10303,78 +10302,78 @@ func (p *parser) callonelseCond26() error {
 	return p.cur.onelseCond26()
 }
 
-func (c *current) onelseCond39() (interface{}, error) {
+func (c *current) onelseCond39() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseCond39() (interface{}, error) {
+func (p *parser) callonelseCond39() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseCond39()
 }
 
-func (c *current) onelseCond35() (interface{}, error) {
+func (c *current) onelseCond35() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonelseCond35() (interface{}, error) {
+func (p *parser) callonelseCond35() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseCond35()
 }
 
-func (c *current) onelseCond51() (interface{}, error) {
+func (c *current) onelseCond51() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseCond51() (interface{}, error) {
+func (p *parser) callonelseCond51() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseCond51()
 }
 
-func (c *current) onelseCond30(comment, bop interface{}) (interface{}, error) {
+func (c *current) onelseCond30(comment, bop any) (any, error) {
 	return c.branchOrPluginComment(bop, comment)
 
 }
 
-func (p *parser) callonelseCond30() (interface{}, error) {
+func (p *parser) callonelseCond30() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseCond30(stack["comment"], stack["bop"])
 }
 
-func (c *current) onelseCond63() (interface{}, error) {
+func (c *current) onelseCond63() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseCond63() (interface{}, error) {
+func (p *parser) callonelseCond63() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseCond63()
 }
 
-func (c *current) onelseCond59() (interface{}, error) {
+func (c *current) onelseCond59() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonelseCond59() (interface{}, error) {
+func (p *parser) callonelseCond59() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseCond59()
 }
 
-func (c *current) onelseCond75() (interface{}, error) {
+func (c *current) onelseCond75() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonelseCond75() (interface{}, error) {
+func (p *parser) callonelseCond75() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseCond75()
@@ -10391,56 +10390,56 @@ func (p *parser) callonelseCond80() (bool, error) {
 	return p.cur.onelseCond80()
 }
 
-func (c *current) onelseCond1(bops, footerComment interface{}) (interface{}, error) {
+func (c *current) onelseCond1(bops, footerComment any) (any, error) {
 	return c.elseBlock(bops, footerComment)
 
 }
 
-func (p *parser) callonelseCond1() (interface{}, error) {
+func (p *parser) callonelseCond1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onelseCond1(stack["bops"], stack["footerComment"])
 }
 
-func (c *current) oncondition16() (interface{}, error) {
+func (c *current) oncondition16() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloncondition16() (interface{}, error) {
+func (p *parser) calloncondition16() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncondition16()
 }
 
-func (c *current) oncondition12() (interface{}, error) {
+func (c *current) oncondition12() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) calloncondition12() (interface{}, error) {
+func (p *parser) calloncondition12() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncondition12()
 }
 
-func (c *current) oncondition28() (interface{}, error) {
+func (c *current) oncondition28() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloncondition28() (interface{}, error) {
+func (p *parser) calloncondition28() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncondition28()
 }
 
-func (c *current) oncondition9() (interface{}, error) {
+func (c *current) oncondition9() (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) calloncondition9() (interface{}, error) {
+func (p *parser) calloncondition9() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncondition9()
@@ -10468,62 +10467,62 @@ func (p *parser) calloncondition39() (bool, error) {
 	return p.cur.oncondition39()
 }
 
-func (c *current) oncondition33() (interface{}, error) {
+func (c *current) oncondition33() (any, error) {
 	return c.booleanOperator()
 
 }
 
-func (p *parser) calloncondition33() (interface{}, error) {
+func (p *parser) calloncondition33() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncondition33()
 }
 
-func (c *current) oncondition47() (interface{}, error) {
+func (c *current) oncondition47() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloncondition47() (interface{}, error) {
+func (p *parser) calloncondition47() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncondition47()
 }
 
-func (c *current) oncondition43() (interface{}, error) {
+func (c *current) oncondition43() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) calloncondition43() (interface{}, error) {
+func (p *parser) calloncondition43() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncondition43()
 }
 
-func (c *current) oncondition59() (interface{}, error) {
+func (c *current) oncondition59() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloncondition59() (interface{}, error) {
+func (p *parser) calloncondition59() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncondition59()
 }
 
-func (c *current) oncondition40(bo interface{}) (interface{}, error) {
+func (c *current) oncondition40(bo any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) calloncondition40() (interface{}, error) {
+func (p *parser) calloncondition40() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncondition40(stack["bo"])
 }
 
-func (c *current) oncondition62(bo interface{}) error {
+func (c *current) oncondition62(bo any) error {
 	return c.warnComment()
 
 }
@@ -10534,67 +10533,67 @@ func (p *parser) calloncondition62() error {
 	return p.cur.oncondition62(stack["bo"])
 }
 
-func (c *current) oncondition7(bo, cond interface{}) (interface{}, error) {
+func (c *current) oncondition7(bo, cond any) (any, error) {
 	return c.expression(bo, cond)
 
 }
 
-func (p *parser) calloncondition7() (interface{}, error) {
+func (p *parser) calloncondition7() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncondition7(stack["bo"], stack["cond"])
 }
 
-func (c *current) oncondition1(cond, conds interface{}) (interface{}, error) {
+func (c *current) oncondition1(cond, conds any) (any, error) {
 	return c.condition(cond, conds)
 
 }
 
-func (p *parser) calloncondition1() (interface{}, error) {
+func (p *parser) calloncondition1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncondition1(stack["cond"], stack["conds"])
 }
 
-func (c *current) onexpression12() (interface{}, error) {
+func (c *current) onexpression12() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonexpression12() (interface{}, error) {
+func (p *parser) callonexpression12() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onexpression12()
 }
 
-func (c *current) onexpression8() (interface{}, error) {
+func (c *current) onexpression8() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonexpression8() (interface{}, error) {
+func (p *parser) callonexpression8() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onexpression8()
 }
 
-func (c *current) onexpression24() (interface{}, error) {
+func (c *current) onexpression24() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonexpression24() (interface{}, error) {
+func (p *parser) callonexpression24() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onexpression24()
 }
 
-func (c *current) onexpression5() (interface{}, error) {
+func (c *current) onexpression5() (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonexpression5() (interface{}, error) {
+func (p *parser) callonexpression5() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onexpression5()
@@ -10611,51 +10610,51 @@ func (p *parser) callonexpression27() error {
 	return p.cur.onexpression27()
 }
 
-func (c *current) onexpression37() (interface{}, error) {
+func (c *current) onexpression37() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonexpression37() (interface{}, error) {
+func (p *parser) callonexpression37() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onexpression37()
 }
 
-func (c *current) onexpression33() (interface{}, error) {
+func (c *current) onexpression33() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonexpression33() (interface{}, error) {
+func (p *parser) callonexpression33() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onexpression33()
 }
 
-func (c *current) onexpression49() (interface{}, error) {
+func (c *current) onexpression49() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonexpression49() (interface{}, error) {
+func (p *parser) callonexpression49() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onexpression49()
 }
 
-func (c *current) onexpression30(cond interface{}) (interface{}, error) {
+func (c *current) onexpression30(cond any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonexpression30() (interface{}, error) {
+func (p *parser) callonexpression30() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onexpression30(stack["cond"])
 }
 
-func (c *current) onexpression52(cond interface{}) error {
+func (c *current) onexpression52(cond any) error {
 	return c.warnComment()
 
 }
@@ -10666,67 +10665,67 @@ func (p *parser) callonexpression52() error {
 	return p.cur.onexpression52(stack["cond"])
 }
 
-func (c *current) onexpression2(cond interface{}) (interface{}, error) {
+func (c *current) onexpression2(cond any) (any, error) {
 	return c.conditionExpression(cond)
 
 }
 
-func (p *parser) callonexpression2() (interface{}, error) {
+func (p *parser) callonexpression2() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onexpression2(stack["cond"])
 }
 
-func (c *current) onexpression59(rv interface{}) (interface{}, error) {
+func (c *current) onexpression59(rv any) (any, error) {
 	return c.rvalue(rv)
 
 }
 
-func (p *parser) callonexpression59() (interface{}, error) {
+func (p *parser) callonexpression59() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onexpression59(stack["rv"])
 }
 
-func (c *current) onnegativeExpression12() (interface{}, error) {
+func (c *current) onnegativeExpression12() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnegativeExpression12() (interface{}, error) {
+func (p *parser) callonnegativeExpression12() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression12()
 }
 
-func (c *current) onnegativeExpression8() (interface{}, error) {
+func (c *current) onnegativeExpression8() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonnegativeExpression8() (interface{}, error) {
+func (p *parser) callonnegativeExpression8() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression8()
 }
 
-func (c *current) onnegativeExpression24() (interface{}, error) {
+func (c *current) onnegativeExpression24() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnegativeExpression24() (interface{}, error) {
+func (p *parser) callonnegativeExpression24() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression24()
 }
 
-func (c *current) onnegativeExpression5() (interface{}, error) {
+func (c *current) onnegativeExpression5() (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonnegativeExpression5() (interface{}, error) {
+func (p *parser) callonnegativeExpression5() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression5()
@@ -10743,45 +10742,45 @@ func (p *parser) callonnegativeExpression27() error {
 	return p.cur.onnegativeExpression27()
 }
 
-func (c *current) onnegativeExpression36() (interface{}, error) {
+func (c *current) onnegativeExpression36() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnegativeExpression36() (interface{}, error) {
+func (p *parser) callonnegativeExpression36() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression36()
 }
 
-func (c *current) onnegativeExpression32() (interface{}, error) {
+func (c *current) onnegativeExpression32() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonnegativeExpression32() (interface{}, error) {
+func (p *parser) callonnegativeExpression32() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression32()
 }
 
-func (c *current) onnegativeExpression48() (interface{}, error) {
+func (c *current) onnegativeExpression48() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnegativeExpression48() (interface{}, error) {
+func (p *parser) callonnegativeExpression48() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression48()
 }
 
-func (c *current) onnegativeExpression29() (interface{}, error) {
+func (c *current) onnegativeExpression29() (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonnegativeExpression29() (interface{}, error) {
+func (p *parser) callonnegativeExpression29() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression29()
@@ -10798,51 +10797,51 @@ func (p *parser) callonnegativeExpression51() error {
 	return p.cur.onnegativeExpression51()
 }
 
-func (c *current) onnegativeExpression61() (interface{}, error) {
+func (c *current) onnegativeExpression61() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnegativeExpression61() (interface{}, error) {
+func (p *parser) callonnegativeExpression61() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression61()
 }
 
-func (c *current) onnegativeExpression57() (interface{}, error) {
+func (c *current) onnegativeExpression57() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonnegativeExpression57() (interface{}, error) {
+func (p *parser) callonnegativeExpression57() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression57()
 }
 
-func (c *current) onnegativeExpression73() (interface{}, error) {
+func (c *current) onnegativeExpression73() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnegativeExpression73() (interface{}, error) {
+func (p *parser) callonnegativeExpression73() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression73()
 }
 
-func (c *current) onnegativeExpression54(cond interface{}) (interface{}, error) {
+func (c *current) onnegativeExpression54(cond any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonnegativeExpression54() (interface{}, error) {
+func (p *parser) callonnegativeExpression54() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression54(stack["cond"])
 }
 
-func (c *current) onnegativeExpression76(cond interface{}) error {
+func (c *current) onnegativeExpression76(cond any) error {
 	return c.warnComment()
 
 }
@@ -10864,56 +10863,56 @@ func (p *parser) callonnegativeExpression79() (bool, error) {
 	return p.cur.onnegativeExpression79()
 }
 
-func (c *current) onnegativeExpression2(cond interface{}) (interface{}, error) {
+func (c *current) onnegativeExpression2(cond any) (any, error) {
 	return c.negativeExpression(cond)
 
 }
 
-func (p *parser) callonnegativeExpression2() (interface{}, error) {
+func (p *parser) callonnegativeExpression2() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression2(stack["cond"])
 }
 
-func (c *current) onnegativeExpression90() (interface{}, error) {
+func (c *current) onnegativeExpression90() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnegativeExpression90() (interface{}, error) {
+func (p *parser) callonnegativeExpression90() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression90()
 }
 
-func (c *current) onnegativeExpression86() (interface{}, error) {
+func (c *current) onnegativeExpression86() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonnegativeExpression86() (interface{}, error) {
+func (p *parser) callonnegativeExpression86() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression86()
 }
 
-func (c *current) onnegativeExpression102() (interface{}, error) {
+func (c *current) onnegativeExpression102() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnegativeExpression102() (interface{}, error) {
+func (p *parser) callonnegativeExpression102() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression102()
 }
 
-func (c *current) onnegativeExpression83() (interface{}, error) {
+func (c *current) onnegativeExpression83() (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonnegativeExpression83() (interface{}, error) {
+func (p *parser) callonnegativeExpression83() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression83()
@@ -10941,84 +10940,84 @@ func (p *parser) callonnegativeExpression117() (bool, error) {
 	return p.cur.onnegativeExpression117()
 }
 
-func (c *current) onnegativeExpression110() (interface{}, error) {
+func (c *current) onnegativeExpression110() (any, error) {
 	return c.selectorElement()
 
 }
 
-func (p *parser) callonnegativeExpression110() (interface{}, error) {
+func (p *parser) callonnegativeExpression110() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression110()
 }
 
-func (c *current) onnegativeExpression107(ses interface{}) (interface{}, error) {
+func (c *current) onnegativeExpression107(ses any) (any, error) {
 	return c.selector(ses)
 
 }
 
-func (p *parser) callonnegativeExpression107() (interface{}, error) {
+func (p *parser) callonnegativeExpression107() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression107(stack["ses"])
 }
 
-func (c *current) onnegativeExpression80(sel interface{}) (interface{}, error) {
+func (c *current) onnegativeExpression80(sel any) (any, error) {
 	return c.negativeSelector(sel)
 
 }
 
-func (p *parser) callonnegativeExpression80() (interface{}, error) {
+func (p *parser) callonnegativeExpression80() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnegativeExpression80(stack["sel"])
 }
 
-func (c *current) oninExpression12() (interface{}, error) {
+func (c *current) oninExpression12() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloninExpression12() (interface{}, error) {
+func (p *parser) calloninExpression12() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninExpression12()
 }
 
-func (c *current) oninExpression8() (interface{}, error) {
+func (c *current) oninExpression8() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) calloninExpression8() (interface{}, error) {
+func (p *parser) calloninExpression8() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninExpression8()
 }
 
-func (c *current) oninExpression24() (interface{}, error) {
+func (c *current) oninExpression24() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloninExpression24() (interface{}, error) {
+func (p *parser) calloninExpression24() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninExpression24()
 }
 
-func (c *current) oninExpression5(lv interface{}) (interface{}, error) {
+func (c *current) oninExpression5(lv any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) calloninExpression5() (interface{}, error) {
+func (p *parser) calloninExpression5() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninExpression5(stack["lv"])
 }
 
-func (c *current) oninExpression27(lv interface{}) error {
+func (c *current) oninExpression27(lv any) error {
 	return c.warnComment()
 
 }
@@ -11040,51 +11039,51 @@ func (p *parser) calloninExpression30() (bool, error) {
 	return p.cur.oninExpression30()
 }
 
-func (c *current) oninExpression38() (interface{}, error) {
+func (c *current) oninExpression38() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloninExpression38() (interface{}, error) {
+func (p *parser) calloninExpression38() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninExpression38()
 }
 
-func (c *current) oninExpression34() (interface{}, error) {
+func (c *current) oninExpression34() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) calloninExpression34() (interface{}, error) {
+func (p *parser) calloninExpression34() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninExpression34()
 }
 
-func (c *current) oninExpression50() (interface{}, error) {
+func (c *current) oninExpression50() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloninExpression50() (interface{}, error) {
+func (p *parser) calloninExpression50() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninExpression50()
 }
 
-func (c *current) oninExpression31(lv interface{}) (interface{}, error) {
+func (c *current) oninExpression31(lv any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) calloninExpression31() (interface{}, error) {
+func (p *parser) calloninExpression31() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninExpression31(stack["lv"])
 }
 
-func (c *current) oninExpression53(lv interface{}) error {
+func (c *current) oninExpression53(lv any) error {
 	return c.warnComment()
 
 }
@@ -11095,62 +11094,62 @@ func (p *parser) calloninExpression53() error {
 	return p.cur.oninExpression53(stack["lv"])
 }
 
-func (c *current) oninExpression1(lv, rv interface{}) (interface{}, error) {
+func (c *current) oninExpression1(lv, rv any) (any, error) {
 	return c.inExpression(lv, rv)
 
 }
 
-func (p *parser) calloninExpression1() (interface{}, error) {
+func (p *parser) calloninExpression1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oninExpression1(stack["lv"], stack["rv"])
 }
 
-func (c *current) onnotInExpression12() (interface{}, error) {
+func (c *current) onnotInExpression12() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnotInExpression12() (interface{}, error) {
+func (p *parser) callonnotInExpression12() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnotInExpression12()
 }
 
-func (c *current) onnotInExpression8() (interface{}, error) {
+func (c *current) onnotInExpression8() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonnotInExpression8() (interface{}, error) {
+func (p *parser) callonnotInExpression8() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnotInExpression8()
 }
 
-func (c *current) onnotInExpression24() (interface{}, error) {
+func (c *current) onnotInExpression24() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnotInExpression24() (interface{}, error) {
+func (p *parser) callonnotInExpression24() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnotInExpression24()
 }
 
-func (c *current) onnotInExpression5(lv interface{}) (interface{}, error) {
+func (c *current) onnotInExpression5(lv any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonnotInExpression5() (interface{}, error) {
+func (p *parser) callonnotInExpression5() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnotInExpression5(stack["lv"])
 }
 
-func (c *current) onnotInExpression27(lv interface{}) error {
+func (c *current) onnotInExpression27(lv any) error {
 	return c.warnComment()
 
 }
@@ -11161,45 +11160,45 @@ func (p *parser) callonnotInExpression27() error {
 	return p.cur.onnotInExpression27(stack["lv"])
 }
 
-func (c *current) onnotInExpression38() (interface{}, error) {
+func (c *current) onnotInExpression38() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnotInExpression38() (interface{}, error) {
+func (p *parser) callonnotInExpression38() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnotInExpression38()
 }
 
-func (c *current) onnotInExpression34() (interface{}, error) {
+func (c *current) onnotInExpression34() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonnotInExpression34() (interface{}, error) {
+func (p *parser) callonnotInExpression34() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnotInExpression34()
 }
 
-func (c *current) onnotInExpression50() (interface{}, error) {
+func (c *current) onnotInExpression50() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnotInExpression50() (interface{}, error) {
+func (p *parser) callonnotInExpression50() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnotInExpression50()
 }
 
-func (c *current) onnotInExpression31() (interface{}, error) {
+func (c *current) onnotInExpression31() (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonnotInExpression31() (interface{}, error) {
+func (p *parser) callonnotInExpression31() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnotInExpression31()
@@ -11227,51 +11226,51 @@ func (p *parser) callonnotInExpression55() (bool, error) {
 	return p.cur.onnotInExpression55()
 }
 
-func (c *current) onnotInExpression63() (interface{}, error) {
+func (c *current) onnotInExpression63() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnotInExpression63() (interface{}, error) {
+func (p *parser) callonnotInExpression63() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnotInExpression63()
 }
 
-func (c *current) onnotInExpression59() (interface{}, error) {
+func (c *current) onnotInExpression59() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonnotInExpression59() (interface{}, error) {
+func (p *parser) callonnotInExpression59() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnotInExpression59()
 }
 
-func (c *current) onnotInExpression75() (interface{}, error) {
+func (c *current) onnotInExpression75() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonnotInExpression75() (interface{}, error) {
+func (p *parser) callonnotInExpression75() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnotInExpression75()
 }
 
-func (c *current) onnotInExpression56(lv interface{}) (interface{}, error) {
+func (c *current) onnotInExpression56(lv any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonnotInExpression56() (interface{}, error) {
+func (p *parser) callonnotInExpression56() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnotInExpression56(stack["lv"])
 }
 
-func (c *current) onnotInExpression78(lv interface{}) error {
+func (c *current) onnotInExpression78(lv any) error {
 	return c.warnComment()
 
 }
@@ -11282,12 +11281,12 @@ func (p *parser) callonnotInExpression78() error {
 	return p.cur.onnotInExpression78(stack["lv"])
 }
 
-func (c *current) onnotInExpression1(lv, rv interface{}) (interface{}, error) {
+func (c *current) onnotInExpression1(lv, rv any) (any, error) {
 	return c.notInExpression(lv, rv)
 
 }
 
-func (p *parser) callonnotInExpression1() (interface{}, error) {
+func (p *parser) callonnotInExpression1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onnotInExpression1(stack["lv"], stack["rv"])
@@ -11304,23 +11303,23 @@ func (p *parser) callonrvalue19() (bool, error) {
 	return p.cur.onrvalue19()
 }
 
-func (c *current) onrvalue7() (interface{}, error) {
+func (c *current) onrvalue7() (any, error) {
 	return c.enclosedValue()
 
 }
 
-func (p *parser) callonrvalue7() (interface{}, error) {
+func (p *parser) callonrvalue7() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onrvalue7()
 }
 
-func (c *current) onrvalue5(str interface{}) (interface{}, error) {
+func (c *current) onrvalue5(str any) (any, error) {
 	return c.string(ast.DoubleQuoted)
 
 }
 
-func (p *parser) callonrvalue5() (interface{}, error) {
+func (p *parser) callonrvalue5() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onrvalue5(stack["str"])
@@ -11337,45 +11336,45 @@ func (p *parser) callonrvalue34() (bool, error) {
 	return p.cur.onrvalue34()
 }
 
-func (c *current) onrvalue22() (interface{}, error) {
+func (c *current) onrvalue22() (any, error) {
 	return c.enclosedValue()
 
 }
 
-func (p *parser) callonrvalue22() (interface{}, error) {
+func (p *parser) callonrvalue22() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onrvalue22()
 }
 
-func (c *current) onrvalue20(str interface{}) (interface{}, error) {
+func (c *current) onrvalue20(str any) (any, error) {
 	return c.string(ast.SingleQuoted)
 
 }
 
-func (p *parser) callonrvalue20() (interface{}, error) {
+func (p *parser) callonrvalue20() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onrvalue20(stack["str"])
 }
 
-func (c *current) onrvalue2(str interface{}) (interface{}, error) {
+func (c *current) onrvalue2(str any) (any, error) {
 	return c.ret(str)
 
 }
 
-func (p *parser) callonrvalue2() (interface{}, error) {
+func (p *parser) callonrvalue2() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onrvalue2(stack["str"])
 }
 
-func (c *current) onrvalue35() (interface{}, error) {
+func (c *current) onrvalue35() (any, error) {
 	return c.number()
 
 }
 
-func (p *parser) callonrvalue35() (interface{}, error) {
+func (p *parser) callonrvalue35() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onrvalue35()
@@ -11392,23 +11391,23 @@ func (p *parser) callonrvalue56() (bool, error) {
 	return p.cur.onrvalue56()
 }
 
-func (c *current) onrvalue49() (interface{}, error) {
+func (c *current) onrvalue49() (any, error) {
 	return c.selectorElement()
 
 }
 
-func (p *parser) callonrvalue49() (interface{}, error) {
+func (p *parser) callonrvalue49() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onrvalue49()
 }
 
-func (c *current) onrvalue46(ses interface{}) (interface{}, error) {
+func (c *current) onrvalue46(ses any) (any, error) {
 	return c.selector(ses)
 
 }
 
-func (p *parser) callonrvalue46() (interface{}, error) {
+func (p *parser) callonrvalue46() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onrvalue46(stack["ses"])
@@ -11425,12 +11424,12 @@ func (p *parser) callonrvalue70() (bool, error) {
 	return p.cur.onrvalue70()
 }
 
-func (c *current) onrvalue58() (interface{}, error) {
+func (c *current) onrvalue58() (any, error) {
 	return c.regexp()
 
 }
 
-func (p *parser) callonrvalue58() (interface{}, error) {
+func (p *parser) callonrvalue58() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onrvalue58()
@@ -11447,51 +11446,51 @@ func (p *parser) callonrvalue71() (bool, error) {
 	return p.cur.onrvalue71()
 }
 
-func (c *current) oncompareExpression12() (interface{}, error) {
+func (c *current) oncompareExpression12() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloncompareExpression12() (interface{}, error) {
+func (p *parser) calloncompareExpression12() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncompareExpression12()
 }
 
-func (c *current) oncompareExpression8() (interface{}, error) {
+func (c *current) oncompareExpression8() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) calloncompareExpression8() (interface{}, error) {
+func (p *parser) calloncompareExpression8() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncompareExpression8()
 }
 
-func (c *current) oncompareExpression24() (interface{}, error) {
+func (c *current) oncompareExpression24() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloncompareExpression24() (interface{}, error) {
+func (p *parser) calloncompareExpression24() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncompareExpression24()
 }
 
-func (c *current) oncompareExpression5(lv interface{}) (interface{}, error) {
+func (c *current) oncompareExpression5(lv any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) calloncompareExpression5() (interface{}, error) {
+func (p *parser) calloncompareExpression5() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncompareExpression5(stack["lv"])
 }
 
-func (c *current) oncompareExpression27(lv interface{}) error {
+func (c *current) oncompareExpression27(lv any) error {
 	return c.warnComment()
 
 }
@@ -11513,62 +11512,62 @@ func (p *parser) calloncompareExpression36() (bool, error) {
 	return p.cur.oncompareExpression36()
 }
 
-func (c *current) oncompareExpression29() (interface{}, error) {
+func (c *current) oncompareExpression29() (any, error) {
 	return c.compareOperator()
 
 }
 
-func (p *parser) calloncompareExpression29() (interface{}, error) {
+func (p *parser) calloncompareExpression29() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncompareExpression29()
 }
 
-func (c *current) oncompareExpression44() (interface{}, error) {
+func (c *current) oncompareExpression44() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloncompareExpression44() (interface{}, error) {
+func (p *parser) calloncompareExpression44() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncompareExpression44()
 }
 
-func (c *current) oncompareExpression40() (interface{}, error) {
+func (c *current) oncompareExpression40() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) calloncompareExpression40() (interface{}, error) {
+func (p *parser) calloncompareExpression40() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncompareExpression40()
 }
 
-func (c *current) oncompareExpression56() (interface{}, error) {
+func (c *current) oncompareExpression56() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) calloncompareExpression56() (interface{}, error) {
+func (p *parser) calloncompareExpression56() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncompareExpression56()
 }
 
-func (c *current) oncompareExpression37(lv, co interface{}) (interface{}, error) {
+func (c *current) oncompareExpression37(lv, co any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) calloncompareExpression37() (interface{}, error) {
+func (p *parser) calloncompareExpression37() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncompareExpression37(stack["lv"], stack["co"])
 }
 
-func (c *current) oncompareExpression59(lv, co interface{}) error {
+func (c *current) oncompareExpression59(lv, co any) error {
 	return c.warnComment()
 
 }
@@ -11579,62 +11578,62 @@ func (p *parser) calloncompareExpression59() error {
 	return p.cur.oncompareExpression59(stack["lv"], stack["co"])
 }
 
-func (c *current) oncompareExpression1(lv, co, rv interface{}) (interface{}, error) {
+func (c *current) oncompareExpression1(lv, co, rv any) (any, error) {
 	return c.compareExpression(lv, co, rv)
 
 }
 
-func (p *parser) calloncompareExpression1() (interface{}, error) {
+func (p *parser) calloncompareExpression1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.oncompareExpression1(stack["lv"], stack["co"], stack["rv"])
 }
 
-func (c *current) onregexpExpression12() (interface{}, error) {
+func (c *current) onregexpExpression12() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonregexpExpression12() (interface{}, error) {
+func (p *parser) callonregexpExpression12() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression12()
 }
 
-func (c *current) onregexpExpression8() (interface{}, error) {
+func (c *current) onregexpExpression8() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonregexpExpression8() (interface{}, error) {
+func (p *parser) callonregexpExpression8() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression8()
 }
 
-func (c *current) onregexpExpression24() (interface{}, error) {
+func (c *current) onregexpExpression24() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonregexpExpression24() (interface{}, error) {
+func (p *parser) callonregexpExpression24() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression24()
 }
 
-func (c *current) onregexpExpression5(lv interface{}) (interface{}, error) {
+func (c *current) onregexpExpression5(lv any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonregexpExpression5() (interface{}, error) {
+func (p *parser) callonregexpExpression5() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression5(stack["lv"])
 }
 
-func (c *current) onregexpExpression27(lv interface{}) error {
+func (c *current) onregexpExpression27(lv any) error {
 	return c.warnComment()
 
 }
@@ -11656,62 +11655,62 @@ func (p *parser) callonregexpExpression33() (bool, error) {
 	return p.cur.onregexpExpression33()
 }
 
-func (c *current) onregexpExpression29() (interface{}, error) {
+func (c *current) onregexpExpression29() (any, error) {
 	return c.regexpOperator()
 
 }
 
-func (p *parser) callonregexpExpression29() (interface{}, error) {
+func (p *parser) callonregexpExpression29() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression29()
 }
 
-func (c *current) onregexpExpression41() (interface{}, error) {
+func (c *current) onregexpExpression41() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonregexpExpression41() (interface{}, error) {
+func (p *parser) callonregexpExpression41() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression41()
 }
 
-func (c *current) onregexpExpression37() (interface{}, error) {
+func (c *current) onregexpExpression37() (any, error) {
 	return c.comment()
 
 }
 
-func (p *parser) callonregexpExpression37() (interface{}, error) {
+func (p *parser) callonregexpExpression37() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression37()
 }
 
-func (c *current) onregexpExpression53() (interface{}, error) {
+func (c *current) onregexpExpression53() (any, error) {
 	return c.whitespace()
 
 }
 
-func (p *parser) callonregexpExpression53() (interface{}, error) {
+func (p *parser) callonregexpExpression53() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression53()
 }
 
-func (c *current) onregexpExpression34(lv, ro interface{}) (interface{}, error) {
+func (c *current) onregexpExpression34(lv, ro any) (any, error) {
 	return c.str()
 
 }
 
-func (p *parser) callonregexpExpression34() (interface{}, error) {
+func (p *parser) callonregexpExpression34() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression34(stack["lv"], stack["ro"])
 }
 
-func (c *current) onregexpExpression56(lv, ro interface{}) error {
+func (c *current) onregexpExpression56(lv, ro any) error {
 	return c.warnComment()
 
 }
@@ -11733,23 +11732,23 @@ func (p *parser) callonregexpExpression76() (bool, error) {
 	return p.cur.onregexpExpression76()
 }
 
-func (c *current) onregexpExpression64() (interface{}, error) {
+func (c *current) onregexpExpression64() (any, error) {
 	return c.enclosedValue()
 
 }
 
-func (p *parser) callonregexpExpression64() (interface{}, error) {
+func (p *parser) callonregexpExpression64() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression64()
 }
 
-func (c *current) onregexpExpression62(str interface{}) (interface{}, error) {
+func (c *current) onregexpExpression62(str any) (any, error) {
 	return c.string(ast.DoubleQuoted)
 
 }
 
-func (p *parser) callonregexpExpression62() (interface{}, error) {
+func (p *parser) callonregexpExpression62() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression62(stack["str"])
@@ -11766,34 +11765,34 @@ func (p *parser) callonregexpExpression91() (bool, error) {
 	return p.cur.onregexpExpression91()
 }
 
-func (c *current) onregexpExpression79() (interface{}, error) {
+func (c *current) onregexpExpression79() (any, error) {
 	return c.enclosedValue()
 
 }
 
-func (p *parser) callonregexpExpression79() (interface{}, error) {
+func (p *parser) callonregexpExpression79() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression79()
 }
 
-func (c *current) onregexpExpression77(str interface{}) (interface{}, error) {
+func (c *current) onregexpExpression77(str any) (any, error) {
 	return c.string(ast.SingleQuoted)
 
 }
 
-func (p *parser) callonregexpExpression77() (interface{}, error) {
+func (p *parser) callonregexpExpression77() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression77(stack["str"])
 }
 
-func (c *current) onregexpExpression59(str interface{}) (interface{}, error) {
+func (c *current) onregexpExpression59(str any) (any, error) {
 	return c.ret(str)
 
 }
 
-func (p *parser) callonregexpExpression59() (interface{}, error) {
+func (p *parser) callonregexpExpression59() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression59(stack["str"])
@@ -11810,23 +11809,23 @@ func (p *parser) callonregexpExpression104() (bool, error) {
 	return p.cur.onregexpExpression104()
 }
 
-func (c *current) onregexpExpression92() (interface{}, error) {
+func (c *current) onregexpExpression92() (any, error) {
 	return c.regexp()
 
 }
 
-func (p *parser) callonregexpExpression92() (interface{}, error) {
+func (p *parser) callonregexpExpression92() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression92()
 }
 
-func (c *current) onregexpExpression1(lv, ro, rv interface{}) (interface{}, error) {
+func (c *current) onregexpExpression1(lv, ro, rv any) (any, error) {
 	return c.regexpExpression(lv, ro, rv)
 
 }
 
-func (p *parser) callonregexpExpression1() (interface{}, error) {
+func (p *parser) callonregexpExpression1() (any, error) {
 	stack := p.vstack[len(p.vstack)-1]
 	_ = stack
 	return p.cur.onregexpExpression1(stack["lv"], stack["ro"], stack["rv"])
@@ -11846,7 +11845,7 @@ var (
 
 	// errMaxExprCnt is used to signal that the maximum number of
 	// expressions have been parsed.
-	errMaxExprCnt = errors.New("max number of expresssions parsed")
+	errMaxExprCnt = errors.New("max number of expressions parsed")
 )
 
 // Option is a function that can set an option on the parser. It returns
@@ -11890,18 +11889,17 @@ func Entrypoint(ruleName string) Option {
 //
 // Example usage:
 //
-//     input := "input"
-//     stats := Stats{}
-//     _, err := Parse("input-file", []byte(input), Statistics(&stats, "no match"))
-//     if err != nil {
-//         log.Panicln(err)
-//     }
-//     b, err := json.MarshalIndent(stats.ChoiceAltCnt, "", "  ")
-//     if err != nil {
-//         log.Panicln(err)
-//     }
-//     fmt.Println(string(b))
-//
+//	input := "input"
+//	stats := Stats{}
+//	_, err := Parse("input-file", []byte(input), Statistics(&stats, "no match"))
+//	if err != nil {
+//	    log.Panicln(err)
+//	}
+//	b, err := json.MarshalIndent(stats.ChoiceAltCnt, "", "  ")
+//	if err != nil {
+//	    log.Panicln(err)
+//	}
+//	fmt.Println(string(b))
 func Statistics(stats *Stats, choiceNoMatch string) Option {
 	return func(p *parser) Option {
 		oldStats := p.Stats
@@ -11971,7 +11969,7 @@ func Recover(b bool) Option {
 
 // GlobalStore creates an Option to set a key to a certain value in
 // the globalStore.
-func GlobalStore(key string, value interface{}) Option {
+func GlobalStore(key string, value any) Option {
 	return func(p *parser) Option {
 		old := p.cur.globalStore[key]
 		p.cur.globalStore[key] = value
@@ -11981,7 +11979,7 @@ func GlobalStore(key string, value interface{}) Option {
 
 // InitState creates an Option to set a key to a certain value in
 // the global "state" store.
-func InitState(key string, value interface{}) Option {
+func InitState(key string, value any) Option {
 	return func(p *parser) Option {
 		old := p.cur.state[key]
 		p.cur.state[key] = value
@@ -11990,7 +11988,7 @@ func InitState(key string, value interface{}) Option {
 }
 
 // ParseFile parses the file identified by filename.
-func ParseFile(filename string, opts ...Option) (i interface{}, err error) { // nolint: deadcode
+func ParseFile(filename string, opts ...Option) (i any, err error) { // nolint: deadcode
 	f, err := os.Open(filename)
 	if err != nil {
 		return nil, err
@@ -12005,8 +12003,8 @@ func ParseFile(filename string, opts ...Option) (i interface{}, err error) { // 
 
 // ParseReader parses the data from r using filename as information in the
 // error messages.
-func ParseReader(filename string, r io.Reader, opts ...Option) (interface{}, error) { // nolint: deadcode
-	b, err := ioutil.ReadAll(r)
+func ParseReader(filename string, r io.Reader, opts ...Option) (any, error) { // nolint: deadcode
+	b, err := io.ReadAll(r)
 	if err != nil {
 		return nil, err
 	}
@@ -12016,7 +12014,7 @@ func ParseReader(filename string, r io.Reader, opts ...Option) (interface{}, err
 
 // Parse parses the data from b using filename as information in the
 // error messages.
-func Parse(filename string, b []byte, opts ...Option) (interface{}, error) {
+func Parse(filename string, b []byte, opts ...Option) (any, error) {
 	return newParser(filename, b, opts...).parse(g)
 }
 
@@ -12054,7 +12052,7 @@ type current struct {
 	globalStore storeDict
 }
 
-type storeDict map[string]interface{}
+type storeDict map[string]any
 
 // the AST types...
 
@@ -12069,34 +12067,34 @@ type rule struct {
 	pos         position
 	name        string
 	displayName string
-	expr        interface{}
+	expr        any
 }
 
 // nolint: structcheck
 type choiceExpr struct {
 	pos          position
-	alternatives []interface{}
+	alternatives []any
 }
 
 // nolint: structcheck
 type actionExpr struct {
 	pos  position
-	expr interface{}
-	run  func(*parser) (interface{}, error)
+	expr any
+	run  func(*parser) (any, error)
 }
 
 // nolint: structcheck
 type recoveryExpr struct {
 	pos          position
-	expr         interface{}
-	recoverExpr  interface{}
+	expr         any
+	recoverExpr  any
 	failureLabel []string
 }
 
 // nolint: structcheck
 type seqExpr struct {
 	pos   position
-	exprs []interface{}
+	exprs []any
 }
 
 // nolint: structcheck
@@ -12109,20 +12107,22 @@ type throwExpr struct {
 type labeledExpr struct {
 	pos   position
 	label string
-	expr  interface{}
+	expr  any
 }
 
 // nolint: structcheck
 type expr struct {
 	pos  position
-	expr interface{}
+	expr any
 }
 
-type andExpr expr        // nolint: structcheck
-type notExpr expr        // nolint: structcheck
-type zeroOrOneExpr expr  // nolint: structcheck
-type zeroOrMoreExpr expr // nolint: structcheck
-type oneOrMoreExpr expr  // nolint: structcheck
+type (
+	andExpr        expr // nolint: structcheck
+	notExpr        expr // nolint: structcheck
+	zeroOrOneExpr  expr // nolint: structcheck
+	zeroOrMoreExpr expr // nolint: structcheck
+	oneOrMoreExpr  expr // nolint: structcheck
+)
 
 // nolint: structcheck
 type ruleRefExpr struct {
@@ -12270,7 +12270,7 @@ func (p *parser) setOptions(opts []Option) {
 
 // nolint: structcheck,deadcode
 type resultTuple struct {
-	v   interface{}
+	v   any
 	b   bool
 	end savepoint
 }
@@ -12316,12 +12316,12 @@ type parser struct {
 	memoize bool
 	// memoization table for the packrat algorithm:
 	// map[offset in source] map[expression or rule] {value, match}
-	memo map[int]map[interface{}]resultTuple
+	memo map[int]map[any]resultTuple
 
 	// rules table, maps the rule identifier to the rule node
 	rules map[string]*rule
 	// variables stack, map of label to value
-	vstack []map[string]interface{}
+	vstack []map[string]any
 	// rule stack, allows identification of the current rule in errors
 	rstack []*rule
 
@@ -12341,7 +12341,7 @@ type parser struct {
 
 	choiceNoMatch string
 	// recovery expression stack, keeps track of the currently available recovery expression, these are traversed in reverse
-	recoveryStack []map[string]interface{}
+	recoveryStack []map[string]any
 }
 
 // push a variable set on the vstack.
@@ -12361,7 +12361,7 @@ func (p *parser) pushV() {
 		return
 	}
 
-	m = make(map[string]interface{})
+	m = make(map[string]any)
 	p.vstack[len(p.vstack)-1] = m
 }
 
@@ -12377,7 +12377,7 @@ func (p *parser) popV() {
 }
 
 // push a recovery expression with its labels to the recoveryStack
-func (p *parser) pushRecovery(labels []string, expr interface{}) {
+func (p *parser) pushRecovery(labels []string, expr any) {
 	if cap(p.recoveryStack) == len(p.recoveryStack) {
 		// create new empty slot in the stack
 		p.recoveryStack = append(p.recoveryStack, nil)
@@ -12386,7 +12386,7 @@ func (p *parser) pushRecovery(labels []string, expr interface{}) {
 		p.recoveryStack = p.recoveryStack[:len(p.recoveryStack)+1]
 	}
 
-	m := make(map[string]interface{}, len(labels))
+	m := make(map[string]any, len(labels))
 	for _, fl := range labels {
 		m[fl] = expr
 	}
@@ -12411,14 +12411,19 @@ func (p *parser) print(prefix, s string) string {
 	return s
 }
 
+func (p *parser) printIndent(mark string, s string) string {
+	return p.print(strings.Repeat(" ", p.depth)+mark, s)
+}
+
 func (p *parser) in(s string) string {
+	res := p.printIndent(">", s)
 	p.depth++
-	return p.print(strings.Repeat(" ", p.depth)+">", s)
+	return res
 }
 
 func (p *parser) out(s string) string {
 	p.depth--
-	return p.print(strings.Repeat(" ", p.depth)+"<", s)
+	return p.printIndent("<", s)
 }
 
 func (p *parser) addErr(err error) {
@@ -12506,11 +12511,11 @@ func (p *parser) restore(pt savepoint) {
 // copies of the state to allow the parser to properly restore the state in
 // the case of backtracking.
 type Cloner interface {
-	Clone() interface{}
+	Clone() any
 }
 
 var statePool = &sync.Pool{
-	New: func() interface{} { return make(storeDict) },
+	New: func() any { return make(storeDict) },
 }
 
 func (sd storeDict) Discard() {
@@ -12552,7 +12557,7 @@ func (p *parser) sliceFrom(start savepoint) []byte {
 	return p.data[start.position.offset:p.pt.position.offset]
 }
 
-func (p *parser) getMemoized(node interface{}) (resultTuple, bool) {
+func (p *parser) getMemoized(node any) (resultTuple, bool) {
 	if len(p.memo) == 0 {
 		return resultTuple{}, false
 	}
@@ -12564,13 +12569,13 @@ func (p *parser) getMemoized(node interface{}) (resultTuple, bool) {
 	return res, ok
 }
 
-func (p *parser) setMemoized(pt savepoint, node interface{}, tuple resultTuple) {
+func (p *parser) setMemoized(pt savepoint, node any, tuple resultTuple) {
 	if p.memo == nil {
-		p.memo = make(map[int]map[interface{}]resultTuple)
+		p.memo = make(map[int]map[any]resultTuple)
 	}
 	m := p.memo[pt.offset]
 	if m == nil {
-		m = make(map[interface{}]resultTuple)
+		m = make(map[any]resultTuple)
 		p.memo[pt.offset] = m
 	}
 	m[node] = tuple
@@ -12584,7 +12589,7 @@ func (p *parser) buildRulesTable(g *grammar) {
 }
 
 // nolint: gocyclo
-func (p *parser) parse(g *grammar) (val interface{}, err error) {
+func (p *parser) parse(g *grammar) (val any, err error) {
 	if len(g.rules) == 0 {
 		p.addErr(errNoRule)
 		return nil, p.errs.err()
@@ -12620,7 +12625,7 @@ func (p *parser) parse(g *grammar) (val interface{}, err error) {
 	}
 
 	p.read() // advance to first rune
-	val, ok = p.parseRule(startRule)
+	val, ok = p.parseRuleWrap(startRule)
 	if !ok {
 		if len(*p.errs) == 0 {
 			// If parsing fails, but no errors have been recorded, the expected values
@@ -12661,37 +12666,52 @@ func listJoin(list []string, sep string, lastSep string) string {
 	}
 }
 
-func (p *parser) parseRule(rule *rule) (interface{}, bool) {
+func (p *parser) parseRuleMemoize(rule *rule) (any, bool) {
+	res, ok := p.getMemoized(rule)
+	if ok {
+		p.restore(res.end)
+		return res.v, res.b
+	}
+
+	startMark := p.pt
+	val, ok := p.parseRule(rule)
+	p.setMemoized(startMark, rule, resultTuple{val, ok, p.pt})
+
+	return val, ok
+}
+
+func (p *parser) parseRuleWrap(rule *rule) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseRule " + rule.name))
 	}
+	var (
+		val       any
+		ok        bool
+		startMark = p.pt
+	)
 
 	if p.memoize {
-		res, ok := p.getMemoized(rule)
-		if ok {
-			p.restore(res.end)
-			return res.v, res.b
-		}
+		val, ok = p.parseRuleMemoize(rule)
+	} else {
+		val, ok = p.parseRule(rule)
 	}
 
-	start := p.pt
-	p.rstack = append(p.rstack, rule)
-	p.pushV()
-	val, ok := p.parseExpr(rule.expr)
-	p.popV()
-	p.rstack = p.rstack[:len(p.rstack)-1]
 	if ok && p.debug {
-		p.print(strings.Repeat(" ", p.depth)+"MATCH", string(p.sliceFrom(start)))
-	}
-
-	if p.memoize {
-		p.setMemoized(start, rule, resultTuple{val, ok, p.pt})
+		p.printIndent("MATCH", string(p.sliceFrom(startMark)))
 	}
 	return val, ok
 }
 
-// nolint: gocyclo
-func (p *parser) parseExpr(expr interface{}) (interface{}, bool) {
+func (p *parser) parseRule(rule *rule) (any, bool) {
+	p.rstack = append(p.rstack, rule)
+	p.pushV()
+	val, ok := p.parseExprWrap(rule.expr)
+	p.popV()
+	p.rstack = p.rstack[:len(p.rstack)-1]
+	return val, ok
+}
+
+func (p *parser) parseExprWrap(expr any) (any, bool) {
 	var pt savepoint
 
 	if p.memoize {
@@ -12703,12 +12723,22 @@ func (p *parser) parseExpr(expr interface{}) (interface{}, bool) {
 		pt = p.pt
 	}
 
+	val, ok := p.parseExpr(expr)
+
+	if p.memoize {
+		p.setMemoized(pt, expr, resultTuple{val, ok, p.pt})
+	}
+	return val, ok
+}
+
+// nolint: gocyclo
+func (p *parser) parseExpr(expr any) (any, bool) {
 	p.ExprCnt++
 	if p.ExprCnt > p.maxExprCnt {
 		panic(errMaxExprCnt)
 	}
 
-	var val interface{}
+	var val any
 	var ok bool
 	switch expr := expr.(type) {
 	case *actionExpr:
@@ -12750,19 +12780,16 @@ func (p *parser) parseExpr(expr interface{}) (interface{}, bool) {
 	default:
 		panic(fmt.Sprintf("unknown expression type %T", expr))
 	}
-	if p.memoize {
-		p.setMemoized(pt, expr, resultTuple{val, ok, p.pt})
-	}
 	return val, ok
 }
 
-func (p *parser) parseActionExpr(act *actionExpr) (interface{}, bool) {
+func (p *parser) parseActionExpr(act *actionExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseActionExpr"))
 	}
 
 	start := p.pt
-	val, ok := p.parseExpr(act.expr)
+	val, ok := p.parseExprWrap(act.expr)
 	if ok {
 		p.cur.pos = start.position
 		p.cur.text = p.sliceFrom(start)
@@ -12776,12 +12803,12 @@ func (p *parser) parseActionExpr(act *actionExpr) (interface{}, bool) {
 		val = actVal
 	}
 	if ok && p.debug {
-		p.print(strings.Repeat(" ", p.depth)+"MATCH", string(p.sliceFrom(start)))
+		p.printIndent("MATCH", string(p.sliceFrom(start)))
 	}
 	return val, ok
 }
 
-func (p *parser) parseAndCodeExpr(and *andCodeExpr) (interface{}, bool) {
+func (p *parser) parseAndCodeExpr(and *andCodeExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseAndCodeExpr"))
 	}
@@ -12797,7 +12824,7 @@ func (p *parser) parseAndCodeExpr(and *andCodeExpr) (interface{}, bool) {
 	return nil, ok
 }
 
-func (p *parser) parseAndExpr(and *andExpr) (interface{}, bool) {
+func (p *parser) parseAndExpr(and *andExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseAndExpr"))
 	}
@@ -12805,7 +12832,7 @@ func (p *parser) parseAndExpr(and *andExpr) (interface{}, bool) {
 	pt := p.pt
 	state := p.cloneState()
 	p.pushV()
-	_, ok := p.parseExpr(and.expr)
+	_, ok := p.parseExprWrap(and.expr)
 	p.popV()
 	p.restoreState(state)
 	p.restore(pt)
@@ -12813,7 +12840,7 @@ func (p *parser) parseAndExpr(and *andExpr) (interface{}, bool) {
 	return nil, ok
 }
 
-func (p *parser) parseAnyMatcher(any *anyMatcher) (interface{}, bool) {
+func (p *parser) parseAnyMatcher(any *anyMatcher) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseAnyMatcher"))
 	}
@@ -12830,7 +12857,7 @@ func (p *parser) parseAnyMatcher(any *anyMatcher) (interface{}, bool) {
 }
 
 // nolint: gocyclo
-func (p *parser) parseCharClassMatcher(chr *charClassMatcher) (interface{}, bool) {
+func (p *parser) parseCharClassMatcher(chr *charClassMatcher) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseCharClassMatcher"))
 	}
@@ -12911,7 +12938,7 @@ func (p *parser) incChoiceAltCnt(ch *choiceExpr, altI int) {
 	m[alt]++
 }
 
-func (p *parser) parseChoiceExpr(ch *choiceExpr) (interface{}, bool) {
+func (p *parser) parseChoiceExpr(ch *choiceExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseChoiceExpr"))
 	}
@@ -12923,7 +12950,7 @@ func (p *parser) parseChoiceExpr(ch *choiceExpr) (interface{}, bool) {
 		state := p.cloneState()
 
 		p.pushV()
-		val, ok := p.parseExpr(alt)
+		val, ok := p.parseExprWrap(alt)
 		p.popV()
 		if ok {
 			p.incChoiceAltCnt(ch, altI)
@@ -12935,13 +12962,13 @@ func (p *parser) parseChoiceExpr(ch *choiceExpr) (interface{}, bool) {
 	return nil, false
 }
 
-func (p *parser) parseLabeledExpr(lab *labeledExpr) (interface{}, bool) {
+func (p *parser) parseLabeledExpr(lab *labeledExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseLabeledExpr"))
 	}
 
 	p.pushV()
-	val, ok := p.parseExpr(lab.expr)
+	val, ok := p.parseExprWrap(lab.expr)
 	p.popV()
 	if ok && lab.label != "" {
 		m := p.vstack[len(p.vstack)-1]
@@ -12950,7 +12977,7 @@ func (p *parser) parseLabeledExpr(lab *labeledExpr) (interface{}, bool) {
 	return val, ok
 }
 
-func (p *parser) parseLitMatcher(lit *litMatcher) (interface{}, bool) {
+func (p *parser) parseLitMatcher(lit *litMatcher) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseLitMatcher"))
 	}
@@ -12972,7 +12999,7 @@ func (p *parser) parseLitMatcher(lit *litMatcher) (interface{}, bool) {
 	return p.sliceFrom(start), true
 }
 
-func (p *parser) parseNotCodeExpr(not *notCodeExpr) (interface{}, bool) {
+func (p *parser) parseNotCodeExpr(not *notCodeExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseNotCodeExpr"))
 	}
@@ -12988,7 +13015,7 @@ func (p *parser) parseNotCodeExpr(not *notCodeExpr) (interface{}, bool) {
 	return nil, !ok
 }
 
-func (p *parser) parseNotExpr(not *notExpr) (interface{}, bool) {
+func (p *parser) parseNotExpr(not *notExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseNotExpr"))
 	}
@@ -12997,7 +13024,7 @@ func (p *parser) parseNotExpr(not *notExpr) (interface{}, bool) {
 	state := p.cloneState()
 	p.pushV()
 	p.maxFailInvertExpected = !p.maxFailInvertExpected
-	_, ok := p.parseExpr(not.expr)
+	_, ok := p.parseExprWrap(not.expr)
 	p.maxFailInvertExpected = !p.maxFailInvertExpected
 	p.popV()
 	p.restoreState(state)
@@ -13006,16 +13033,16 @@ func (p *parser) parseNotExpr(not *notExpr) (interface{}, bool) {
 	return nil, !ok
 }
 
-func (p *parser) parseOneOrMoreExpr(expr *oneOrMoreExpr) (interface{}, bool) {
+func (p *parser) parseOneOrMoreExpr(expr *oneOrMoreExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseOneOrMoreExpr"))
 	}
 
-	var vals []interface{}
+	var vals []any
 
 	for {
 		p.pushV()
-		val, ok := p.parseExpr(expr.expr)
+		val, ok := p.parseExprWrap(expr.expr)
 		p.popV()
 		if !ok {
 			if len(vals) == 0 {
@@ -13028,19 +13055,19 @@ func (p *parser) parseOneOrMoreExpr(expr *oneOrMoreExpr) (interface{}, bool) {
 	}
 }
 
-func (p *parser) parseRecoveryExpr(recover *recoveryExpr) (interface{}, bool) {
+func (p *parser) parseRecoveryExpr(recover *recoveryExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseRecoveryExpr (" + strings.Join(recover.failureLabel, ",") + ")"))
 	}
 
 	p.pushRecovery(recover.failureLabel, recover.recoverExpr)
-	val, ok := p.parseExpr(recover.expr)
+	val, ok := p.parseExprWrap(recover.expr)
 	p.popRecovery()
 
 	return val, ok
 }
 
-func (p *parser) parseRuleRefExpr(ref *ruleRefExpr) (interface{}, bool) {
+func (p *parser) parseRuleRefExpr(ref *ruleRefExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseRuleRefExpr " + ref.name))
 	}
@@ -13054,20 +13081,20 @@ func (p *parser) parseRuleRefExpr(ref *ruleRefExpr) (interface{}, bool) {
 		p.addErr(fmt.Errorf("undefined rule: %s", ref.name))
 		return nil, false
 	}
-	return p.parseRule(rule)
+	return p.parseRuleWrap(rule)
 }
 
-func (p *parser) parseSeqExpr(seq *seqExpr) (interface{}, bool) {
+func (p *parser) parseSeqExpr(seq *seqExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseSeqExpr"))
 	}
 
-	vals := make([]interface{}, 0, len(seq.exprs))
+	vals := make([]any, 0, len(seq.exprs))
 
 	pt := p.pt
 	state := p.cloneState()
 	for _, expr := range seq.exprs {
-		val, ok := p.parseExpr(expr)
+		val, ok := p.parseExprWrap(expr)
 		if !ok {
 			p.restoreState(state)
 			p.restore(pt)
@@ -13078,7 +13105,7 @@ func (p *parser) parseSeqExpr(seq *seqExpr) (interface{}, bool) {
 	return vals, true
 }
 
-func (p *parser) parseStateCodeExpr(state *stateCodeExpr) (interface{}, bool) {
+func (p *parser) parseStateCodeExpr(state *stateCodeExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseStateCodeExpr"))
 	}
@@ -13090,14 +13117,14 @@ func (p *parser) parseStateCodeExpr(state *stateCodeExpr) (interface{}, bool) {
 	return nil, true
 }
 
-func (p *parser) parseThrowExpr(expr *throwExpr) (interface{}, bool) {
+func (p *parser) parseThrowExpr(expr *throwExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseThrowExpr"))
 	}
 
 	for i := len(p.recoveryStack) - 1; i >= 0; i-- {
 		if recoverExpr, ok := p.recoveryStack[i][expr.label]; ok {
-			if val, ok := p.parseExpr(recoverExpr); ok {
+			if val, ok := p.parseExprWrap(recoverExpr); ok {
 				return val, ok
 			}
 		}
@@ -13106,16 +13133,16 @@ func (p *parser) parseThrowExpr(expr *throwExpr) (interface{}, bool) {
 	return nil, false
 }
 
-func (p *parser) parseZeroOrMoreExpr(expr *zeroOrMoreExpr) (interface{}, bool) {
+func (p *parser) parseZeroOrMoreExpr(expr *zeroOrMoreExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseZeroOrMoreExpr"))
 	}
 
-	var vals []interface{}
+	var vals []any
 
 	for {
 		p.pushV()
-		val, ok := p.parseExpr(expr.expr)
+		val, ok := p.parseExprWrap(expr.expr)
 		p.popV()
 		if !ok {
 			return vals, true
@@ -13124,13 +13151,13 @@ func (p *parser) parseZeroOrMoreExpr(expr *zeroOrMoreExpr) (interface{}, bool) {
 	}
 }
 
-func (p *parser) parseZeroOrOneExpr(expr *zeroOrOneExpr) (interface{}, bool) {
+func (p *parser) parseZeroOrOneExpr(expr *zeroOrOneExpr) (any, bool) {
 	if p.debug {
 		defer p.out(p.in("parseZeroOrOneExpr"))
 	}
 
 	p.pushV()
-	val, _ := p.parseExpr(expr.expr)
+	val, _ := p.parseExprWrap(expr.expr)
 	p.popV()
 	// whether it matched or not, consider it a match
 	return val, true
