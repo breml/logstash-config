@@ -16,8 +16,16 @@ This package is currently under development, no API guaranties.
 
 ## Install
 
+Install the `mustache` command line tool:
+
 ```bash
-go get -t github.com/breml/logstash-config/...
+go install github.com/breml/logstash-config/cmd/mustache@latest
+```
+
+Add the parser as a dependency to your Go module:
+
+```bash
+go get github.com/breml/logstash-config
 ```
 
 ## Usage
